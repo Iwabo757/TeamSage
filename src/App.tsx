@@ -459,17 +459,11 @@ export default function App() {
               to="/"
               className="brand"
             >
-              <span className="brand-mark" aria-hidden="true">🌿</span>
-
-              <div className="logo-text">
-                <div className="logo-main">
-                  Team SAGE
-                </div>
-
-                <div className="logo-sub">
-                  ★ Grow Together ★
-                </div>
-              </div>
+              <img
+                src="/images/Whimsicott-banner.jpg"
+                alt="Team SAGE Whimsicott mascot"
+                className="brand-logo"
+              />
             </Link>
           </div>
 

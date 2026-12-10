@@ -63,12 +63,6 @@ import CreateShinyWar from "./pages/CreateShinyWar";
 import EditShinyWar from "./pages/EditShinyWar";
 import ManageShinyWarTeams from "./pages/ManageShinyWarTeams";
 
-import RaidTracker from "./pages/RaidTracker";
-import ReadyRaiders from "./pages/ReadyRaiders";
-import RaidBuilder from "./pages/RaidBuilder";
-import AdminRaidDashboard from "./pages/AdminRaidDashboard";
-import RaidOverview from "./pages/RaidOverview";
-import RaidGuides from "./pages/RaidGuides";
 
 import Recruitment from "./pages/Recruitment";
 import AdminRecruitment from "./pages/AdminRecruitment";
@@ -78,10 +72,6 @@ import ShuntMachine from "./pages/ShuntMachine";
 import AlteringCave from "./pages/AlteringCave";
 import CosmeticBuilder from "./pages/CosmeticBuilder";
 import Tools from "./pages/Tools";
-import FateDaily from "./pages/FateDaily";
-import AdminFateDaily from "./pages/AdminFateDaily";
-import FateDailyDashboard from "./pages/FateDailyDashboard";
-import AdminFateDailyReviews from "./pages/AdminFateDailyReviews";
 import AdminAchievements from "./pages/AdminAchievements";
 
 import ThemeSelector from "./components/ThemeSelector";
@@ -886,39 +876,6 @@ export default function App() {
             />
 
 
-            {/* RAIDS */}
-
-            <Route
-              path="/raid-tracker"
-              element={<RaidTracker />}
-            />
-
-            <Route
-              path="/ready-raiders"
-              element={<ReadyRaiders />}
-            />
-
-            <Route
-              path="/raid-builder"
-              element={<RaidBuilder />}
-            />
-
-            <Route
-              path="/raid-overview"
-              element={<RaidOverview />}
-            />
-
-            <Route
-              path="/guides"
-              element={<RaidGuides />}
-            />
-
-            <Route
-              path="/admin-raids"
-              element={<AdminRaidDashboard />}
-            />
-
-
             {/* TOOLS */}
 
             <Route
@@ -951,11 +908,6 @@ export default function App() {
             <Route
               path="/profile"
               element={<Profile />}
-            />
-
-            <Route
-              path="/fate-daily"
-              element={<FateDaily />}
             />
 
             <Route
@@ -1117,24 +1069,6 @@ export default function App() {
             <Route
               path="/admin/shinywars/teams/:id"
               element={<ManageShinyWarTeams />}
-            />
-
-
-            {/* ADMIN FATÉ DAILY */}
-
-            <Route
-              path="/admin/fate-daily"
-              element={<FateDailyDashboard />}
-            />
-
-            <Route
-              path="/admin/fate-daily/manager"
-              element={<AdminFateDaily />}
-            />
-
-            <Route
-              path="/admin/fate-daily/verification"
-              element={<AdminFateDailyReviews />}
             />
 
 

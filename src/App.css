@@ -183,8 +183,8 @@ a {
 
   background:
     linear-gradient(
-      rgba(5,10,28,.15),
-      rgba(5,10,28,.75)
+      rgba(5,28,15,.15),
+      rgba(5,28,15,.75)
     ),
     url("/images/jirachi-banner.jpg");
 
@@ -196,7 +196,7 @@ a {
   overflow: hidden;
 
   box-shadow:
-    0 0 40px rgba(100,207,255,.2);
+    0 0 40px rgba(100,255,152,.2);
 }
 
 .hero-overlay {
@@ -206,11 +206,11 @@ a {
 
 .hero-overlay h1 {
   font-size: 4rem;
-  color: #bfe8ff;
+  color: #bfffd4;
 
   text-shadow:
-    0 0 12px rgba(100,207,255,.8),
-    0 0 30px rgba(100,207,255,.4);
+    0 0 12px rgba(100,255,152,.8),
+    0 0 30px rgba(100,255,152,.4);
 
   margin-bottom: 10px;
 }
@@ -226,11 +226,11 @@ a {
 h1,
 .logo-main,
 .page-title {
-  color: #9fdfff;
+  color: #9fffbf;
 
   text-shadow:
-    0 0 10px rgba(100,207,255,.8),
-    0 0 24px rgba(100,207,255,.35);
+    0 0 10px rgba(100,255,152,.8),
+    0 0 24px rgba(100,255,152,.35);
 }
 /* =========================================
    STATS
@@ -250,7 +250,7 @@ h1,
 .region-card,
 .leaderboard-card,
 .shiny-card {
-  background: rgba(0, 10, 35, 0.25);
+  background: rgba(0, 35, 15, 0.25);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255,255,255,.06);
 
@@ -274,7 +274,7 @@ h1,
   transform: translateY(-4px);
 
   box-shadow:
-    0 0 25px rgba(100,207,255,.2);
+    0 0 25px rgba(100,255,152,.2);
 }
 
 .card h2 {
@@ -406,23 +406,23 @@ h1,
   transition: 0.2s ease;
 
   background:
-    rgba(10,20,40,.25);
+    rgba(10,40,23,.25);
 }
 
 /* CAUGHT */
 
 .dex-entry.caught {
-  border: 2px solid #64cfff;
+  border: 2px solid #64ff98;
 
   box-shadow:
     0 0 8px
-    rgba(100,207,255,.25);
+    rgba(100,255,152,.25);
 }
 
 /* MISSING */
 
 .dex-entry.missing {
-  border: 2px solid #4b5563;
+  border: 2px solid #4b6355;
 
   box-shadow: none;
 }
@@ -464,9 +464,9 @@ h1,
 
   transform: translateX(-50%);
 
-  background: #08142d;
+  background: #082d17;
 
-  border: 1px solid #1e3a5f;
+  border: 1px solid #1e5f34;
 
   border-radius: 10px;
 
@@ -512,7 +512,7 @@ th {
 }
 
 .region-card {
-  background: rgba(6,15,40,.58);
+  background: rgba(6,40,20,.58);
 
   backdrop-filter: blur(14px);
 
@@ -532,19 +532,19 @@ th {
 }
 
 .region-card h3 {
-  color: #9fdfff;
+  color: #9fffbf;
 }
 
 .region-card p {
   margin-top: 4px;
   font-size: 12px;
-  color: #94a3b8;
+  color: #94b8a3;
 }
 
 .recent-finds {
   margin-top: 40px;
-  background: #08142d;
-  border: 1px solid #1e3a5f;
+  background: #082d17;
+  border: 1px solid #1e5f34;
   border-radius: 12px;
   padding: 20px;
 }
@@ -555,7 +555,7 @@ th {
 
 .recent-find {
   padding: 10px 0;
-  border-bottom: 1px solid #1e3a5f;
+  border-bottom: 1px solid #1e5f34;
 }
 
 .recent-find:last-child {
@@ -563,7 +563,7 @@ th {
 }
 
 .find-date {
-  color: #94a3b8;
+  color: #94b8a3;
   font-size: 12px;
   margin-top: 4px;
 }
@@ -581,8 +581,8 @@ th {
 }
 
 .pokemon-modal {
-  background: #08142d;
-  border: 1px solid #1e3a5f;
+  background: #082d17;
+  border: 1px solid #1e5f34;
 
   width: 500px;
   max-width: 90vw;
@@ -627,13 +627,13 @@ th {
   overflow-y: auto;
 
   background:
-    rgba(6,15,40,.92);
+    rgba(6,40,20,.92);
 
   backdrop-filter:
     blur(20px);
 
   border:
-    1px solid rgba(100,207,255,.15);
+    1px solid rgba(100,255,152,.15);
 
   border-radius: 16px;
   padding: 25px;
@@ -655,11 +655,11 @@ th {
   background:
     linear-gradient(
       135deg,
-      #64cfff,
-      #9fdfff
+      #64ff98,
+      #9fffbf
     );
 
-  color: #081225;
+  color: #082514;
 
   font-weight: 700;
 
@@ -698,14 +698,14 @@ th {
   filter:
     drop-shadow(
       0 0 18px
-      rgba(100,207,255,.45)
+      rgba(100,255,152,.45)
     );
 }
 
 .detail-card {
-  background: #0f172a;
+  background: #0f2a1a;
 
-  border: 1px solid #1e3a5f;
+  border: 1px solid #1e5f34;
 
   border-radius: 10px;
 
@@ -714,13 +714,13 @@ th {
 
 .detail-card h3 {
   margin-bottom: 10px;
-  color: #94a3b8;
+  color: #94b8a3;
   font-size: 14px;
 }
 
 .owner-row {
   padding: 6px 0;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid #1e3b2a;
 }
 
 .owner-row:last-child {
@@ -746,15 +746,15 @@ th {
   padding: 12px;
 
   border-radius: 12px;
-  color: #9fdfff;
+  color: #9fffbf;
 
-  border: 1px solid rgba(100,207,255,.25);
+  border: 1px solid rgba(100,255,152,.25);
 
   background:
     linear-gradient(
       90deg,
-      rgba(100,207,255,.10),
-      rgba(168,140,255,.10)
+      rgba(100,255,152,.10),
+      rgba(140,255,188,.10)
     );
 
   font-weight: 700;
@@ -778,7 +778,7 @@ th {
   height: 60px;
   border-radius: 8px;
   object-fit: cover;
-  border: 2px solid #1f4fff;
+  border: 2px solid #1fff7c;
 }
 
 .user-info {
@@ -796,7 +796,7 @@ th {
 .logout-link {
   background: none;
   border: none;
-  color: #7db4ff;
+  color: #7dffa8;
   font-size: 1rem;
   text-align: left;
   cursor: pointer;
@@ -818,8 +818,8 @@ th {
   top: 100%;
   left: 0;
   min-width: 180px;
-  background: #071b45;
-  border: 1px solid #1f4fff;
+  background: #074521;
+  border: 1px solid #1fff7c;
   border-radius: 8px;
   z-index: 1000;
 }
@@ -832,7 +832,7 @@ th {
 }
 
 .dropdown-content a:hover {
-  background: rgba(31, 79, 255, 0.25);
+  background: rgba(31, 255, 124, 0.25);
 }
 
 .dropdown:hover .dropdown-content {
@@ -850,8 +850,8 @@ th {
 }
 
 .member-card {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid #1f4fff;
+  background: rgba(15, 42, 26, 0.9);
+  border: 1px solid #1fff7c;
   border-radius: 10px;
   padding: 15px;
   text-align: center;
@@ -864,17 +864,17 @@ th {
   border-color: #facc15;
 }
 .admin-section {
-  background: rgba(10, 18, 45, 0.9);
-  border: 1px solid #2647ff;
+  background: rgba(10, 45, 25, 0.9);
+  border: 1px solid #26ff80;
   border-radius: 14px;
   padding: 20px;
   margin-bottom: 25px;
-  box-shadow: 0 0 15px rgba(38, 71, 255, 0.25);
+  box-shadow: 0 0 15px rgba(38, 255, 128, 0.25);
 }
 
 .admin-section h2 {
   margin-top: 0;
-  color: #bfe8ff;
+  color: #bfffd4;
 }
 
 .admin-section input,
@@ -885,8 +885,8 @@ th {
   margin-top: 8px;
   margin-bottom: 12px;
   border-radius: 8px;
-  border: 1px solid #2647ff;
-  background: #0b1435;
+  border: 1px solid #26ff80;
+  background: #0b351d;
   color: white;
 }
 
@@ -898,8 +898,8 @@ th {
 .admin-section button {
   background: linear-gradient(
     135deg,
-    #2647ff,
-    #4c6fff
+    #26ff80,
+    #4cff97
   );
   color: white;
   border: none;
@@ -938,11 +938,11 @@ th {
 
 .shiny-admin-card h3 {
   margin-top: 0;
-  color: #bfe8ff;
+  color: #bfffd4;
 }
 
 .shiny-admin-card a {
-  color: #7aa2ff;
+  color: #7affb1;
   text-decoration: none;
 }
 
@@ -960,7 +960,7 @@ th {
 }
 
 .page h1 {
-  color: #bfe8ff;
+  color: #bfffd4;
 }
 
 
@@ -968,7 +968,7 @@ th {
   max-width: 350px;
   width: 100%;
   border-radius: 10px;
-  border: 1px solid #2647ff;
+  border: 1px solid #26ff80;
   margin-top: 10px;
 }
 
@@ -1022,11 +1022,11 @@ input[type="file"] {
 }
 
 .admin-card {
-  background: rgba(6,15,40,.7);
+  background: rgba(6,40,20,.7);
 
   backdrop-filter: blur(14px);
 
-  border: 1px solid rgba(100,207,255,.15);
+  border: 1px solid rgba(100,255,152,.15);
 
   border-radius: 14px;
 
@@ -1046,7 +1046,7 @@ input[type="file"] {
   border-color: var(--fate-blue);
 
   box-shadow:
-    0 0 15px rgba(100,207,255,.25);
+    0 0 15px rgba(100,255,152,.25);
 }
 
 /* =========================
@@ -1063,9 +1063,9 @@ input[type="file"] {
 
   min-width: 220px;
 
-  background: #071b45;
+  background: #074521;
 
-  border: 1px solid #1f4fff;
+  border: 1px solid #1fff7c;
 
   border-radius: 8px;
 
@@ -1081,7 +1081,7 @@ input[type="file"] {
 
 .dropdown-menu a:hover {
   background:
-    rgba(31,79,255,.25);
+    rgba(31,255,124,.25);
 }
 
 .dropdown:hover .dropdown-menu {
@@ -1122,8 +1122,8 @@ input[type="file"] {
   width: 100%;
   padding: 18px;
   border-radius: 10px;
-  border: 1px solid #2d5fff;
-  background: #00164d;
+  border: 1px solid #2dff85;
+  background: #004d20;
   color: white;
   font-size: 1rem;
 }
@@ -1137,8 +1137,8 @@ input[type="file"] {
 .admin-form textarea:focus,
 .admin-form select:focus {
   outline: none;
-  border-color: #5f8fff;
-  box-shadow: 0 0 10px #2d5fff;
+  border-color: #5fffa2;
+  box-shadow: 0 0 10px #2dff85;
 }
 
 .submit-btn {
@@ -1148,8 +1148,8 @@ input[type="file"] {
   border-radius: 10px;
   background: linear-gradient(
     135deg,
-    #3d63ff,
-    #6386ff
+    #3dff8e,
+    #63ffa4
   );
   color: white;
   font-weight: bold;
@@ -1169,8 +1169,8 @@ input[type="file"] {
 .admin-form textarea,
 .admin-form select {
   width: 100%;
-  background: #00164d;
-  border: 1px solid #2d5fff;
+  background: #004d20;
+  border: 1px solid #2dff85;
   border-radius: 14px;
   padding: 18px;
   color: white;
@@ -1182,8 +1182,8 @@ input[type="file"] {
 }
 
 .admin-section {
-  background: rgba(0, 15, 60, 0.8);
-  border: 1px solid #2d5fff;
+  background: rgba(0, 60, 25, 0.8);
+  border: 1px solid #2dff85;
   border-radius: 20px;
   padding: 30px;
   margin-bottom: 30px;
@@ -1225,7 +1225,7 @@ input[type="file"] {
   object-fit: cover;
 
   border-radius: 8px;
-  border: 1px solid #2f5eff;
+  border: 1px solid #2fff86;
 
   cursor: pointer;
   transition: 0.2s;
@@ -1243,7 +1243,7 @@ input[type="file"] {
 
 .leader-count {
   font-size: 1rem;
-  color: #64cfff;
+  color: #64ff98;
   margin-top: 8px;
 }
 
@@ -1321,7 +1321,7 @@ input[type="file"] {
   filter:
     drop-shadow(
       0 0 12px
-      rgba(100,207,255,.5)
+      rgba(100,255,152,.5)
     );
 }
 
@@ -1336,7 +1336,7 @@ input[type="file"] {
 }
 
 .ticker-subtitle {
-  color: #9fb2c8;
+  color: #9fc8ad;
   font-size: 1rem;
 }
 
@@ -1351,7 +1351,7 @@ input[type="file"] {
 
 .ticker-event p {
   margin: 4px 0;
-  color: #c8d4e7;
+  color: #c8e7d5;
 }
 
 .ticker-image {
@@ -1389,10 +1389,10 @@ input[type="file"] {
   left: 0;
   right: 0;
 
-  background: #081225;
+  background: #082514;
 
   border-top: 1px solid
-    rgba(100,207,255,.2);
+    rgba(100,255,152,.2);
 
   display: flex;
   flex-direction: column;
@@ -1450,7 +1450,7 @@ input[type="file"] {
     left: 0;
     right: 0;
 
-    background: #081225;
+    background: #082514;
 
     display: flex;
     flex-direction: column;
@@ -1458,7 +1458,7 @@ input[type="file"] {
     z-index: 10003;
 
     border-top:
-      1px solid rgba(100,207,255,.2);
+      1px solid rgba(100,255,152,.2);
   }
 
   .mobile-nav a {
@@ -1517,10 +1517,10 @@ input[type="file"] {
 .showcase-member h2 {
   text-align: center;
   margin-bottom: 20px;
-  color: #bfe8ff;
+  color: #bfffd4;
 
   text-shadow:
-    0 0 10px rgba(100,207,255,.5);
+    0 0 10px rgba(100,255,152,.5);
 }
 
 .showcase-sprites {
@@ -1543,7 +1543,7 @@ input[type="file"] {
   filter:
     drop-shadow(
       0 0 10px
-      rgba(100,207,255,.6)
+      rgba(100,255,152,.6)
     );
 }
 
@@ -1571,20 +1571,20 @@ input[type="file"] {
 }
 
 .active-region {
-  border: 2px solid #64cfff;
+  border: 2px solid #64ff98;
 
   box-shadow:
     0 0 12px
-    rgba(100,207,255,.35);
+    rgba(100,255,152,.35);
 
   background:
-    rgba(6,15,40,.65);
+    rgba(6,40,20,.65);
 
   backdrop-filter:
     blur(14px);
 
   border:
-    1px solid rgba(100,207,255,.12);
+    1px solid rgba(100,255,152,.12);
 }
 .region-card {
   cursor: pointer;
@@ -1598,7 +1598,7 @@ input[type="file"] {
 .region-count {
   display: block;
   font-size: 1.2rem;
-  color: #aab7d8;
+  color: #aad8bd;
 }
 
 
@@ -1613,7 +1613,7 @@ input[type="file"] {
 }
 
 .events-tabs button.active {
-  border-color: #64cfff;
+  border-color: #64ff98;
 }
 
 .event-grid {
@@ -1654,20 +1654,20 @@ input[type="file"] {
   overflow-y: auto;
 
   background:
-    rgba(6,15,40,.65);
+    rgba(6,40,20,.65);
 
   backdrop-filter:
     blur(14px);
 
   border:
-    1px solid rgba(100,207,255,.12);
+    1px solid rgba(100,255,152,.12);
 
   border-radius: 16px;
 
   padding: 25px;
 
   border: 1px solid
-    rgba(100,207,255,.2);
+    rgba(100,255,152,.2);
 }
 .event-admin-actions {
   display: flex;
@@ -1681,7 +1681,7 @@ input[type="file"] {
 }
 
 .edit-btn {
-  background: #2457ff;
+  background: #24ff7f;
 }
 
 .delete-btn {
@@ -1710,8 +1710,8 @@ input[type="file"] {
 }
 
 .leader-filter {
-  background: rgba(0, 20, 60, 0.9);
-  border: 1px solid #2f5fff;
+  background: rgba(0, 60, 25, 0.9);
+  border: 1px solid #2fff86;
   color: white;
   padding: 12px 22px;
   border-radius: 12px;
@@ -1726,9 +1726,9 @@ input[type="file"] {
 }
 
 .leader-filter.active {
-  background: #64cfff;
-  color: #00153b;
-  border-color: #64cfff;
+  background: #64ff98;
+  color: #003b19;
+  border-color: #64ff98;
 }
 
 .leaderboard-champion {
@@ -1739,14 +1739,14 @@ input[type="file"] {
   border-radius: 20px;
  background:
   linear-gradient(
-    rgba(6,15,40,.72),
-    rgba(6,15,40,.9)
+    rgba(6,40,20,.72),
+    rgba(6,40,20,.9)
   ),
   url("/images/starfield.jpg");
 
 background-size: cover;
 background-position: center;
-  border: 1px solid #2f5fff;
+  border: 1px solid #2fff86;
 }
 
 .champion-avatar {
@@ -1756,7 +1756,7 @@ background-position: center;
   object-fit: cover;
   margin: 20px auto;
   display: block;
-  border: 3px solid #64cfff;
+  border: 3px solid #64ff98;
 }
 
 .champion-name {
@@ -1768,7 +1768,7 @@ background-position: center;
 .champion-count,
 .leader-count,
 .winner-points {
-  color: #7fd9ff;
+  color: #7fffaa;
   font-size: 1.3rem;
   margin-top: 10px;
 }
@@ -1784,12 +1784,12 @@ background-position: center;
   height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #64cfff;
+  border: 2px solid #64ff98;
 }
 
 .champion-period {
   margin-top: 10px;
-  color: #8db8ff;
+  color: #8dffbd;
   font-size: 14px;
 }
 
@@ -1804,7 +1804,7 @@ background-position: center;
 
 .winner-title {
   text-align: center;
-  color: #9fdfff;
+  color: #9fffbf;
   margin-bottom: 20px;
 }
 
@@ -1825,8 +1825,8 @@ background-position: center;
   width: 100%;
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid #2f5fff;
-  background: rgba(0, 20, 60, 0.9);
+  border: 1px solid #2fff86;
+  background: rgba(0, 60, 25, 0.9);
   color: white;
   font-size: 16px;
 }
@@ -1835,8 +1835,8 @@ background-position: center;
   padding: 14px;
   border: none;
   border-radius: 12px;
-  background: #64cfff;
-  color: #00153b;
+  background: #64ff98;
+  color: #003b19;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s ease;
@@ -1870,7 +1870,7 @@ background-position: center;
 /* ---------- Winner Cards ---------- */
 
 .winner-card {
-  background: rgba(0, 20, 60, 0.9);
+  background: rgba(0, 60, 25, 0.9);
   border-radius: 16px;
   padding: 20px;
   text-align: center;
@@ -1882,10 +1882,10 @@ background-position: center;
 }
 
 .winner-card.first {
-  border: 2px solid #64cfff;
+  border: 2px solid #64ff98;
 
   box-shadow:
-    0 0 20px rgba(100,207,255,.35);
+    0 0 20px rgba(100,255,152,.35);
 }
 
 .winner-card.second {
@@ -1897,7 +1897,7 @@ background-position: center;
 }
 
 .winner-card.fourth {
-  border: 2px solid #4c7fff;
+  border: 2px solid #4cff97;
 }
 
 /* ---------- Champion Highlight ---------- */
@@ -1913,7 +1913,7 @@ background-position: center;
   height: 100px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #64cfff;
+  border: 3px solid #64ff98;
   margin-bottom: 12px;
 }
 
@@ -1931,7 +1931,7 @@ background-position: center;
 }
 
 .winner-points {
-  color: #64cfff;
+  color: #64ff98;
   font-size: 1rem;
   font-weight: 600;
 }
@@ -1950,8 +1950,8 @@ button,
   background:
     linear-gradient(
       135deg,
-      #2a5fff,
-      #5c8dff
+      #2aff83,
+      #5cffa0
     );
 
   color: white;
@@ -1972,19 +1972,19 @@ button:hover,
   transform: translateY(-2px);
 
   box-shadow:
-    0 0 18px rgba(92,141,255,.4);
+    0 0 18px rgba(92,255,160,.4);
 }
 
 input,
 select,
 textarea {
   background:
-    rgba(0,20,60,.85);
+    rgba(0,60,25,.85);
 
   color: white;
 
   border:
-    1px solid #2f5fff;
+    1px solid #2fff86;
 
   border-radius: 12px;
 
@@ -2000,17 +2000,17 @@ textarea:focus {
     var(--fate-blue);
 
   box-shadow:
-    0 0 15px rgba(100,207,255,.25);
+    0 0 15px rgba(100,255,152,.25);
 }
 .admin-card:hover,
 .event-card:hover,
 .member-card:hover,
 .region-card:hover,
 .shiny-card:hover {
-  border-color: rgba(100,207,255,.45);
+  border-color: rgba(100,255,152,.45);
 
   box-shadow:
-    0 0 25px rgba(100,207,255,.15);
+    0 0 25px rgba(100,255,152,.15);
 }
 
 /* Fix shiny showcase layout */
@@ -2028,7 +2028,7 @@ textarea:focus {
   object-fit: contain;
 }
 .welcome-card {
-  background: rgba(0, 10, 35, 0.25);
+  background: rgba(0, 35, 15, 0.25);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255,255,255,.06);
 
@@ -2049,12 +2049,12 @@ textarea:focus {
 
 .welcome-card h2 {
   font-size: 2rem;
-  color: #bfe8ff;
+  color: #bfffd4;
   margin-bottom: 10px;
 }
 
 .welcome-card p {
-  color: #d8ecff;
+  color: #d8ffe5;
   font-size: 1.1rem;
   line-height: 1.7;
 }
@@ -2123,9 +2123,9 @@ textarea:focus {
 }
 
 .member-war-card {
-  background: rgba(0, 20, 60, 0.45);
+  background: rgba(0, 60, 25, 0.45);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(120, 180, 255, 0.2);
+  border: 1px solid rgba(120, 255, 165, 0.2);
   border-radius: 20px;
   padding: 20px;
 }
@@ -2135,7 +2135,7 @@ textarea:focus {
 }
 
 .war-team-header {
-  background: rgba(0, 20, 60, 0.65);
+  background: rgba(0, 60, 25, 0.65);
   border-radius: 18px;
   padding: 18px;
   margin-bottom: 20px;
@@ -2164,8 +2164,8 @@ textarea:focus {
 }
 
 .history-results-card {
-  background: rgba(0, 15, 60, 0.75);
-  border: 1px solid #2b6fff;
+  background: rgba(0, 60, 25, 0.75);
+  border: 1px solid #2bff83;
   border-radius: 18px;
   padding: 28px;
   margin-bottom: 28px;
@@ -2189,7 +2189,7 @@ textarea:focus {
   margin-top: 12px;
   margin-bottom: 18px;
   font-size: 1.1rem;
-  color: #8bd3ff;
+  color: #8bffb2;
 }
 
 .event-card .save-btn {
@@ -2202,7 +2202,7 @@ textarea:focus {
 .war-winner {
   margin-top: 12px;
   font-size: 1.15rem;
-  color: #8fd3ff;
+  color: #8fffb4;
 }
 
 .war-score {
@@ -2215,7 +2215,7 @@ textarea:focus {
    Recruitment
 ========================================= */
 .recruitment-content {
-  background: rgba(0,0,40,.6);
+  background: rgba(0,40,17,.6);
   padding: 30px;
   border-radius: 18px;
   color: white;
@@ -2223,7 +2223,7 @@ textarea:focus {
 }
 
 .recruitment-content a {
-  color: #61b4ff;
+  color: #61ff96;
   font-weight: bold;
 }
 .recruitment-banner {
@@ -2240,7 +2240,7 @@ textarea:focus {
   border-radius: 14px;
   font-weight: 700;
   text-decoration: none;
-  background: #5865f2;
+  background: #58f298;
   color: white;
 }
 
@@ -2256,7 +2256,7 @@ textarea:focus {
   align-items: center;
   justify-content: center;
   padding: 30px;
-  background: rgba(0, 8, 24, 0.82);
+  background: rgba(0, 24, 10, 0.82);
   backdrop-filter: blur(6px);
 }
 
@@ -2265,12 +2265,12 @@ textarea:focus {
   width: min(1150px, 96vw);
   max-height: 90vh;
   overflow: hidden;
-  border: 1px solid rgba(120, 190, 255, 0.35);
+  border: 1px solid rgba(120, 255, 165, 0.35);
   border-radius: 18px;
   background: linear-gradient(
     145deg,
-    rgba(5, 25, 55, 0.98),
-    rgba(3, 14, 34, 0.98)
+    rgba(5, 55, 26, 0.98),
+    rgba(3, 34, 16, 0.98)
   );
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65);
 }
@@ -2282,7 +2282,7 @@ textarea:focus {
   z-index: 5;
   border: 0;
   background: transparent;
-  color: #d9efff;
+  color: #d9ffe6;
   font-size: 34px;
   cursor: pointer;
 }
@@ -2292,18 +2292,18 @@ textarea:focus {
   align-items: center;
   justify-content: space-between;
   padding: 24px 60px 18px 28px;
-  border-bottom: 1px solid rgba(150, 210, 255, 0.18);
+  border-bottom: 1px solid rgba(150, 255, 185, 0.18);
 }
 
 .pokemon-info-number {
-  color: #8ecfff;
+  color: #8effb4;
   font-size: 14px;
   font-weight: 700;
 }
 
 .pokemon-info-header h2 {
   margin: 3px 0 0;
-  color: #e1f3ff;
+  color: #e1ffeb;
   font-size: 30px;
   text-transform: capitalize;
 }
@@ -2330,17 +2330,17 @@ textarea:focus {
 .pokemon-info-tabs {
   display: flex;
   overflow-x: auto;
-  border-bottom: 1px solid rgba(150, 210, 255, 0.2);
-  background: rgba(0, 12, 30, 0.65);
+  border-bottom: 1px solid rgba(150, 255, 185, 0.2);
+  background: rgba(0, 30, 13, 0.65);
 }
 
 .pokemon-info-tabs button {
   flex: 0 0 auto;
   padding: 13px 20px;
   border: 0;
-  border-right: 1px solid rgba(150, 210, 255, 0.12);
+  border-right: 1px solid rgba(150, 255, 185, 0.12);
   background: transparent;
-  color: #b8d4e9;
+  color: #b8e9c8;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
@@ -2348,18 +2348,18 @@ textarea:focus {
 }
 
 .pokemon-info-tabs button:hover {
-  background: rgba(70, 150, 220, 0.12);
+  background: rgba(70, 220, 120, 0.12);
   color: white;
 }
 
 .pokemon-info-tabs button.active {
   background: linear-gradient(
     180deg,
-    rgba(65, 145, 210, 0.45),
-    rgba(30, 80, 130, 0.35)
+    rgba(65, 210, 113, 0.45),
+    rgba(30, 130, 63, 0.35)
   );
-  color: #e5f5ff;
-  box-shadow: inset 0 -3px 0 #79caff;
+  color: #e5ffee;
+  box-shadow: inset 0 -3px 0 #79ffa6;
 }
 
 .pokemon-info-content {
@@ -2372,7 +2372,7 @@ textarea:focus {
 .pokemon-info-error {
   padding: 80px 20px;
   text-align: center;
-  color: #cce8ff;
+  color: #ccffdd;
   font-size: 18px;
 }
 
@@ -2388,9 +2388,9 @@ textarea:focus {
   align-items: center;
   justify-content: center;
   min-height: 350px;
-  border: 1px solid rgba(120, 190, 255, 0.18);
+  border: 1px solid rgba(120, 255, 165, 0.18);
   border-radius: 14px;
-  background: rgba(0, 15, 35, 0.45);
+  background: rgba(0, 35, 12, 0.45);
 }
 
 .pokemon-large-sprite {
@@ -2417,7 +2417,7 @@ textarea:focus {
   font-size: 12px;
   font-weight: 900;
   text-align: center;
-  text-shadow: 1px 1px 2px #000;
+  text-shadow: 1px 1px 2px #000000;
 }
 
 .pokemon-summary-right {
@@ -2428,20 +2428,20 @@ textarea:focus {
 
 .pokemon-info-card {
   padding: 18px;
-  border: 1px solid rgba(120, 190, 255, 0.18);
+  border: 1px solid rgba(120, 255, 165, 0.18);
   border-radius: 12px;
-  background: rgba(2, 18, 40, 0.58);
+  background: rgba(2, 40, 15, 0.58);
 }
 
 .pokemon-info-card h3 {
   margin: 0 0 13px;
-  color: #a9dcff;
+  color: #a9ffc6;
   font-size: 17px;
 }
 
 .pokemon-info-card p {
   margin: 0;
-  color: #d1e3f1;
+  color: #d1f1dc;
   line-height: 1.65;
 }
 
@@ -2454,19 +2454,19 @@ textarea:focus {
 .pokemon-info-grid div {
   padding: 11px;
   border-radius: 8px;
-  background: rgba(100, 170, 220, 0.08);
+  background: rgba(100, 220, 140, 0.08);
 }
 
 .pokemon-info-grid span {
   display: block;
   margin-bottom: 4px;
-  color: #8eb6d1;
+  color: #8ed1a4;
   font-size: 11px;
   text-transform: uppercase;
 }
 
 .pokemon-info-grid strong {
-  color: #e3f4ff;
+  color: #e3ffec;
 }
 
 .ability-list {
@@ -2479,9 +2479,9 @@ textarea:focus {
 .tag-list span {
   padding: 8px 12px;
   border-radius: 7px;
-  background: rgba(90, 170, 230, 0.12);
-  border: 1px solid rgba(120, 190, 255, 0.2);
-  color: #d8efff;
+  background: rgba(90, 230, 137, 0.12);
+  border: 1px solid rgba(120, 255, 165, 0.2);
+  color: #d8ffe5;
 }
 
 .ability-list span {
@@ -2512,9 +2512,9 @@ textarea:focus {
 .location-card {
   padding: 10px 12px;
   border-radius: 7px;
-  background: rgba(70, 150, 210, 0.09);
-  border: 1px solid rgba(120, 190, 255, 0.14);
-  color: #d9edfa;
+  background: rgba(70, 210, 117, 0.09);
+  border: 1px solid rgba(120, 255, 165, 0.14);
+  color: #d9fae4;
 }
 
 .stat-row {
@@ -2526,12 +2526,12 @@ textarea:focus {
 }
 
 .stat-name {
-  color: #c7e5f7;
+  color: #c7f7d7;
   font-weight: 700;
 }
 
 .stat-value {
-  color: #fff;
+  color: #ffffff;
   font-weight: 900;
   text-align: right;
 }
@@ -2548,16 +2548,16 @@ textarea:focus {
   border-radius: inherit;
   background: linear-gradient(
     90deg,
-    #49a9e8,
-    #9be0ff
+    #49e87e,
+    #9bffbc
   );
 }
 
 .stat-total {
   margin-top: 18px;
   padding-top: 15px;
-  border-top: 1px solid rgba(120, 190, 255, 0.15);
-  color: #b8d7ec;
+  border-top: 1px solid rgba(120, 255, 165, 0.15);
+  color: #b8ecc9;
   text-align: right;
 }
 
@@ -2585,7 +2585,7 @@ textarea:focus {
 .pokemon-info-card small {
   display: block;
   margin-top: 15px;
-  color: #7895aa;
+  color: #78aa89;
 }
 .evolution-tree {
   width: 100%;
@@ -2606,13 +2606,13 @@ textarea:focus {
   min-width: 170px;
   padding: 16px;
   border: 1px solid
-    rgba(120, 190, 255, 0.25);
+    rgba(120, 255, 165, 0.25);
   border-radius: 14px;
   background:
     linear-gradient(
       145deg,
-      rgba(55, 130, 190, 0.16),
-      rgba(5, 25, 55, 0.75)
+      rgba(55, 190, 100, 0.16),
+      rgba(5, 55, 26, 0.75)
     );
   text-align: center;
   box-shadow:
@@ -2622,7 +2622,7 @@ textarea:focus {
 
 .evolution-number {
   margin-bottom: 4px;
-  color: #78b8dc;
+  color: #78dc99;
   font-size: 11px;
   font-weight: 800;
 }
@@ -2638,7 +2638,7 @@ textarea:focus {
 
 .evolution-card strong {
   display: block;
-  color: #e6f5ff;
+  color: #e6ffee;
   font-size: 17px;
   text-transform: capitalize;
 }
@@ -2674,7 +2674,7 @@ textarea:focus {
 }
 
 .evolution-arrow-head {
-  color: #8ed2ff;
+  color: #8effb4;
   font-size: 25px;
   font-weight: 900;
 }
@@ -2682,7 +2682,7 @@ textarea:focus {
 .evolution-requirement {
   padding: 6px 10px;
   border: 1px solid
-    rgba(120, 190, 255, 0.25);
+    rgba(120, 255, 165, 0.25);
   border-radius: 7px;
   background: rgba(
     50,
@@ -2690,7 +2690,7 @@ textarea:focus {
     190,
     0.15
   );
-  color: #9ed9fa;
+  color: #9efabd;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
@@ -2702,7 +2702,7 @@ textarea:focus {
 
 .pokemon-no-evolution {
   padding: 60px 20px;
-  color: #9bb7ca;
+  color: #9bcaab;
   text-align: center;
 }
 
@@ -2742,8 +2742,8 @@ textarea:focus {
   justify-content: space-between;
   padding: 11px 14px;
   border-radius: 8px;
-  background: rgba(80, 150, 210, 0.08);
-  color: #d8edfb;
+  background: rgba(80, 210, 123, 0.08);
+  color: #d8fbe4;
 }
 
 .pokemon-gallery {
@@ -2757,7 +2757,7 @@ textarea:focus {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid rgba(120, 190, 255, 0.2);
+  border: 1px solid rgba(120, 255, 165, 0.2);
   cursor: pointer;
 }
 
@@ -2856,8 +2856,8 @@ textarea:focus {
 .pokemon-locations-header {
   padding: 12px;
   border-bottom: 1px solid
-    rgba(120, 190, 255, 0.25);
-  color: #8ecfff;
+    rgba(120, 255, 165, 0.25);
+  color: #8effb4;
   font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
@@ -2866,16 +2866,16 @@ textarea:focus {
 .pokemon-location-row {
   padding: 13px 12px;
   border-bottom: 1px solid
-    rgba(120, 190, 255, 0.1);
-  color: #d6eaf7;
+    rgba(120, 255, 165, 0.1);
+  color: #d6f7e1;
 }
 
 .pokemon-location-row:hover {
-  background: rgba(70, 150, 220, 0.08);
+  background: rgba(70, 220, 120, 0.08);
 }
 
 .location-name {
-  color: #e8f6ff;
+  color: #e8fff0;
   font-weight: 800;
 }
 
@@ -2886,13 +2886,13 @@ textarea:focus {
 }
 
 .time-no {
-  color: #61798b;
+  color: #618b6f;
   text-align: center;
 }
 
 .pokemon-no-locations {
   padding: 50px 20px;
-  color: #9bb7ca;
+  color: #9bcaab;
   text-align: center;
 }
 
@@ -2917,9 +2917,9 @@ textarea:focus {
   min-height: 58px;
   padding: 10px 14px;
   border: 1px solid
-    rgba(120, 190, 255, 0.18);
+    rgba(120, 255, 165, 0.18);
   border-radius: 10px;
-  background: rgba(20, 50, 80, 0.35);
+  background: rgba(20, 80, 40, 0.35);
 }
 
 .type-matchup-value {
@@ -2963,7 +2963,7 @@ textarea:focus {
 }
 
 .matchup-1 .type-matchup-value {
-  color: #d6eaf7;
+  color: #d6f7e1;
 }
 
 .matchup-0-5 {
@@ -3002,7 +3002,7 @@ textarea:focus {
 }
 
 .matchup-0 .type-matchup-value {
-  color: #9aa3b2;
+  color: #9ab2a4;
 }
 
 .type-matchup-legend {
@@ -3012,13 +3012,13 @@ textarea:focus {
   margin-top: 24px;
   padding: 14px;
   border-top: 1px solid
-    rgba(120, 190, 255, 0.12);
-  color: #8faabd;
+    rgba(120, 255, 165, 0.12);
+  color: #8fbd9e;
   font-size: 12px;
 }
 
 .type-matchup-legend strong {
-  color: #e5f4ff;
+  color: #e5ffee;
 }
 
 @media (max-width: 700px) {
@@ -3054,8 +3054,8 @@ textarea:focus {
   width: 100%;
   overflow-x: auto;
   border-radius: 10px;
-  border: 1px solid rgba(120, 190, 255, 0.18);
-  background: rgba(5, 20, 38, 0.55);
+  border: 1px solid rgba(120, 255, 165, 0.18);
+  background: rgba(5, 38, 16, 0.55);
 }
 
 /* Header + rows use the exact same columns */
@@ -3079,12 +3079,12 @@ textarea:focus {
   min-height: 48px;
   padding: 0 14px;
 
-  background: rgba(40, 75, 105, 0.75);
+  background: rgba(40, 105, 62, 0.75);
 
   border-bottom: 1px solid
-    rgba(150, 210, 255, 0.2);
+    rgba(150, 255, 185, 0.2);
 
-  color: #d9efff;
+  color: #d9ffe6;
 
   font-family: inherit;
   font-weight: 800;
@@ -3097,9 +3097,9 @@ textarea:focus {
   padding: 0 14px;
 
   border-bottom: 1px solid
-    rgba(120, 180, 220, 0.1);
+    rgba(120, 220, 153, 0.1);
 
-  color: #e5f3ff;
+  color: #e5ffee;
 
   font-size: 14px;
 }
@@ -3110,12 +3110,12 @@ textarea:focus {
 
 /* Alternating rows */
 .pokemon-move-row:nth-child(even) {
-  background: rgba(30, 65, 95, 0.18);
+  background: rgba(30, 95, 52, 0.18);
 }
 
 /* Hover */
 .pokemon-move-row:hover {
-  background: rgba(70, 130, 180, 0.2);
+  background: rgba(70, 180, 107, 0.2);
 }
 
 /* Column alignment */
@@ -3135,7 +3135,7 @@ textarea:focus {
 /* Move name */
 .pokemon-move-row .move-name {
   font-weight: 700;
-  color: #f0f8ff;
+  color: #f0fff5;
   white-space: nowrap;
 }
 
@@ -3167,7 +3167,7 @@ textarea:focus {
 .pokemon-tab-loading {
   padding: 20px;
   text-align: center;
-  color: #b9dcf5;
+  color: #b9f5cd;
   font-size: 15px;
 }
 
@@ -3175,7 +3175,7 @@ textarea:focus {
 .pokemon-no-moves {
   padding: 20px;
   text-align: center;
-  color: #9db8ca;
+  color: #9dcaac;
 }
 
 /* =========================================================
@@ -3278,22 +3278,22 @@ textarea:focus {
   gap: 6px;
   margin: 8px 0 18px;
   padding: 0 4px;
-  border-bottom: 1px solid rgba(120, 190, 255, 0.22);
+  border-bottom: 1px solid rgba(120, 255, 165, 0.22);
 }
 
 .wild-season-tab {
   position: relative;
   min-width: 118px;
   padding: 10px 18px 11px;
-  border: 1px solid rgba(120, 190, 255, 0.28);
+  border: 1px solid rgba(120, 255, 165, 0.28);
   border-bottom: none;
   border-radius: 10px 10px 0 0;
   background: linear-gradient(
     180deg,
-    rgba(20, 48, 72, 0.95),
-    rgba(8, 25, 43, 0.98)
+    rgba(20, 72, 37, 0.95),
+    rgba(8, 43, 20, 0.98)
   );
-  color: #b8cde2;
+  color: #b8e2c6;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -3307,8 +3307,8 @@ textarea:focus {
 .wild-season-tab:hover {
   background: linear-gradient(
     180deg,
-    rgba(32, 70, 102, 0.98),
-    rgba(12, 34, 56, 0.98)
+    rgba(32, 102, 55, 0.98),
+    rgba(12, 56, 27, 0.98)
   );
   color: #ffffff;
   transform: translateY(-2px);
@@ -3317,13 +3317,13 @@ textarea:focus {
 .wild-season-tab.active {
   background: linear-gradient(
     180deg,
-    #245b87,
-    #123a5d
+    #248745,
+    #125d2b
   );
-  border-color: #76cfff;
+  border-color: #76ffa4;
   color: #ffffff;
   box-shadow:
-    0 -2px 12px rgba(90, 190, 255, 0.22),
+    0 -2px 12px rgba(90, 255, 145, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   z-index: 2;
 }
@@ -3336,8 +3336,8 @@ textarea:focus {
   bottom: -2px;
   height: 3px;
   border-radius: 3px;
-  background: #79d3ff;
-  box-shadow: 0 0 8px rgba(121, 211, 255, 0.75);
+  background: #79ffa6;
+  box-shadow: 0 0 8px rgba(121, 255, 166, 0.75);
 }
 
 .wild-season-icon {
@@ -3367,7 +3367,7 @@ textarea:focus {
 
 .horde-hunter-header p {
   margin-top: 8px;
-  color: #9eb5ca;
+  color: #9ecaad;
 }
 
 .horde-hunter-controls {
@@ -3382,9 +3382,9 @@ textarea:focus {
   align-items: center;
   gap: 10px;
   padding: 13px 16px;
-  border: 1px solid rgba(120, 190, 255, 0.25);
+  border: 1px solid rgba(120, 255, 165, 0.25);
   border-radius: 10px;
-  background: rgba(4, 20, 38, 0.85);
+  background: rgba(4, 38, 15, 0.85);
 }
 
 .horde-search input {
@@ -3397,54 +3397,54 @@ textarea:focus {
 }
 
 .horde-search input::placeholder {
-  color: #7890a6;
+  color: #78a687;
 }
 
 .horde-season-tabs {
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  border-bottom: 1px solid rgba(120, 190, 255, 0.22);
+  border-bottom: 1px solid rgba(120, 255, 165, 0.22);
 }
 
 .horde-season-tab {
   padding: 10px 18px;
-  border: 1px solid rgba(120, 190, 255, 0.25);
+  border: 1px solid rgba(120, 255, 165, 0.25);
   border-bottom: none;
   border-radius: 10px 10px 0 0;
-  background: rgba(8, 25, 43, 0.9);
-  color: #a9bfd4;
+  background: rgba(8, 43, 20, 0.9);
+  color: #a9d4b7;
   font-weight: 700;
   cursor: pointer;
 }
 
 .horde-season-tab:hover {
   color: #ffffff;
-  background: rgba(25, 55, 82, 0.95);
+  background: rgba(25, 82, 44, 0.95);
 }
 
 .horde-season-tab.active {
   background: linear-gradient(
     180deg,
-    #245b87,
-    #123a5d
+    #248745,
+    #125d2b
   );
   color: #ffffff;
-  border-color: #76cfff;
+  border-color: #76ffa4;
   box-shadow:
-    0 -2px 12px rgba(90, 190, 255, 0.2);
+    0 -2px 12px rgba(90, 255, 145, 0.2);
 }
 
 .horde-hunter-card {
-  border: 1px solid rgba(120, 190, 255, 0.22);
+  border: 1px solid rgba(120, 255, 165, 0.22);
   border-radius: 14px;
-  background: rgba(3, 19, 36, 0.8);
+  background: rgba(3, 36, 14, 0.8);
   overflow: hidden;
 }
 
 .horde-hunter-title {
   padding: 20px 24px;
-  border-bottom: 1px solid rgba(120, 190, 255, 0.14);
+  border-bottom: 1px solid rgba(120, 255, 165, 0.14);
 }
 
 .horde-hunter-title h2 {
@@ -3454,7 +3454,7 @@ textarea:focus {
 .horde-hunter-title span {
   display: block;
   margin-top: 5px;
-  color: #7f9bb3;
+  color: #7fb390;
   font-size: 13px;
 }
 
@@ -3470,25 +3470,25 @@ textarea:focus {
 .horde-table th {
   padding: 15px 18px;
   text-align: left;
-  color: #8fd2ff;
-  background: rgba(10, 31, 51, 0.9);
+  color: #8fffb4;
+  background: rgba(10, 51, 24, 0.9);
   font-size: 13px;
   text-transform: uppercase;
 }
 
 .horde-table td {
   padding: 13px 18px;
-  border-top: 1px solid rgba(120, 190, 255, 0.1);
-  color: #dcecff;
+  border-top: 1px solid rgba(120, 255, 165, 0.1);
+  color: #dcffe8;
 }
 
 .horde-table tbody tr:hover {
-  background: rgba(45, 90, 125, 0.14);
+  background: rgba(45, 125, 72, 0.14);
 }
 
 .horde-region {
   font-weight: 700;
-  color: #8ecfff;
+  color: #8effb4;
 }
 
 .horde-pokemon {
@@ -3509,7 +3509,7 @@ textarea:focus {
   flex-direction: column;
   gap: 3px;
   font-weight: 800;
-  color: #8fe0ff;
+  color: #8fffb4;
   white-space: nowrap;
 }
 
@@ -3527,8 +3527,8 @@ textarea:focus {
 }
 
 .horde-size.three {
-  background: rgba(70, 130, 180, 0.2);
-  color: #9bd8ff;
+  background: rgba(70, 180, 107, 0.2);
+  color: #9bffbc;
 }
 
 .horde-size.five {
@@ -3539,7 +3539,7 @@ textarea:focus {
 .horde-empty {
   padding: 60px;
   text-align: center;
-  color: #8199ad;
+  color: #81ad90;
 }
 .horde-pokemon-list {
   display: grid;
@@ -3552,10 +3552,10 @@ textarea:focus {
 }
 .horde-route {
   margin-bottom: 14px;
-  border: 1px solid rgba(120, 190, 255, 0.22);
+  border: 1px solid rgba(120, 255, 165, 0.22);
   border-radius: 14px;
   overflow: hidden;
-  background: rgba(3, 20, 43, 0.72);
+  background: rgba(3, 43, 16, 0.72);
 }
 
 .horde-route-header {
@@ -3570,14 +3570,14 @@ textarea:focus {
   border: 0;
   cursor: pointer;
 
-  color: #dceeff;
-  background: rgba(10, 34, 64, 0.9);
+  color: #dcffe8;
+  background: rgba(10, 64, 28, 0.9);
 
   text-align: left;
 }
 
 .horde-route-header:hover {
-  background: rgba(25, 61, 101, 0.95);
+  background: rgba(25, 101, 50, 0.95);
 }
 
 .horde-route-title {
@@ -3595,7 +3595,7 @@ textarea:focus {
 .horde-route-arrow {
   width: 22px;
   font-size: 14px;
-  color: #8ed3ff;
+  color: #8effb4;
 }
 
 .horde-route-count {
@@ -3603,7 +3603,7 @@ textarea:focus {
   border-radius: 999px;
 
   font-size: 13px;
-  color: #9edcff;
+  color: #9effbe;
 
   background: rgba(
     80,
@@ -3624,7 +3624,7 @@ textarea:focus {
   padding: 9px 18px;
 
   border: 1px solid
-    rgba(120, 190, 255, 0.28);
+    rgba(120, 255, 165, 0.28);
 
   border-radius: 10px;
 
@@ -3635,7 +3635,7 @@ textarea:focus {
     0.85
   );
 
-  color: #b9d8f2;
+  color: #b9f2cc;
 
   font-size: 14px;
   font-weight: 700;
@@ -3664,11 +3664,11 @@ textarea:focus {
 
   background: linear-gradient(
     135deg,
-    #2777d4,
-    #4d8cff
+    #27d461,
+    #4dff97
   );
 
-  border-color: #8ed3ff;
+  border-color: #8effb4;
 
   box-shadow:
     0 0 14px
@@ -3697,21 +3697,21 @@ textarea:focus {
   padding: 14px 16px;
 
   border: 1px solid
-    rgba(100, 170, 230, 0.18);
+    rgba(100, 230, 143, 0.18);
 
   border-radius: 12px;
 
   background:
     linear-gradient(
       145deg,
-      rgba(11, 38, 69, 0.92),
-      rgba(4, 21, 42, 0.96)
+      rgba(11, 69, 30, 0.92),
+      rgba(4, 42, 17, 0.96)
     );
 }
 
 .horde-pokemon-row:hover {
   border-color:
-    rgba(120, 200, 255, 0.45);
+    rgba(120, 255, 165, 0.45);
 
   transform: translateY(-2px);
 }
@@ -3734,7 +3734,7 @@ textarea:focus {
 .horde-pokemon-info strong {
   display: block;
 
-  color: #e5f3ff;
+  color: #e5ffee;
 
   font-size: 17px;
 }
@@ -3744,13 +3744,13 @@ textarea:focus {
 
   margin-top: 4px;
 
-  color: #83b6d9;
+  color: #83d9a0;
 
   font-size: 12px;
 }
 
 .horde-levels {
-  color: #dceeff;
+  color: #dcffe8;
   font-weight: 700;
 }
 
@@ -3773,7 +3773,7 @@ textarea:focus {
 }
 
 .horde-chance-item small {
-  color: #8fd0ff;
+  color: #8fffb4;
 }
 
 .horde-size {
@@ -3805,7 +3805,7 @@ textarea:focus {
 }
 
 .horde-size.three {
-  color: #bde7ff;
+  color: #bdffd3;
 
   background: rgba(
     60,
@@ -3815,7 +3815,7 @@ textarea:focus {
   );
 
   border: 1px solid
-    rgba(90, 170, 230, 0.4);
+    rgba(90, 230, 137, 0.4);
 }
 
 /* ========================================
@@ -3987,7 +3987,7 @@ textarea:focus {
 .altering-pokemon-sprite:hover {
   transform: scale(1.15);
   filter: drop-shadow(
-    0 0 6px rgba(120, 180, 255, 0.8)
+    0 0 6px rgba(120, 255, 165, 0.8)
   );
 }
 
@@ -4126,7 +4126,7 @@ textarea:focus {
 
   filter: drop-shadow(
     0 0 10px
-    rgba(120, 190, 255, 0.8)
+    rgba(120, 255, 165, 0.8)
   );
 }
 
@@ -4135,7 +4135,7 @@ textarea:focus {
 
   filter: drop-shadow(
     0 0 6px
-    rgba(120, 190, 255, 0.8)
+    rgba(120, 255, 165, 0.8)
   );
 }
 
@@ -4197,11 +4197,11 @@ textarea:focus {
   font-size: 10px;
   line-height: 1.5;
 
-  color: rgba(130, 155, 180, 0.55);
+  color: rgba(130, 180, 147, 0.55);
 }
 
 .altering-cave-credit a {
-  color: rgba(130, 190, 225, 0.7);
+  color: rgba(130, 225, 162, 0.7);
 
   text-decoration: none;
 
@@ -4210,7 +4210,7 @@ textarea:focus {
 }
 
 .altering-cave-credit a:hover {
-  color: #9bdcff;
+  color: #9bffbc;
 
   text-decoration: underline;
 }
@@ -4259,25 +4259,25 @@ textarea:focus {
 ========================================================= */
 
 [data-theme="protanopia"] {
-  --theme-bg: #101820;
-  --theme-bg-secondary: #16232d;
+  --theme-bg: #102015;
+  --theme-bg-secondary: #162d1e;
 
-  --theme-panel: rgba(18, 30, 38, 0.92);
-  --theme-panel-hover: rgba(31, 48, 59, 0.96);
+  --theme-panel: rgba(18, 38, 25, 0.92);
+  --theme-panel-hover: rgba(31, 59, 40, 0.96);
 
-  --theme-primary: #3aaed8;
-  --theme-primary-hover: #77cceb;
+  --theme-primary: #3ad86f;
+  --theme-primary-hover: #77eb9e;
   --theme-secondary: #f2c14e;
 
   --theme-text: #ffffff;
-  --theme-text-muted: #d2e3ea;
-  --theme-text-dim: #91aab5;
+  --theme-text-muted: #d2eada;
+  --theme-text-dim: #91b59d;
 
-  --theme-border: rgba(58, 174, 216, 0.32);
-  --theme-border-strong: rgba(58, 174, 216, 0.65);
+  --theme-border: rgba(58, 216, 111, 0.32);
+  --theme-border-strong: rgba(58, 216, 111, 0.65);
 
   --theme-shadow: rgba(0, 0, 0, 0.6);
-  --theme-glow: rgba(58, 174, 216, 0.3);
+  --theme-glow: rgba(58, 216, 111, 0.3);
   --theme-focus: rgba(242, 193, 78, 0.28);
 }
 
@@ -4288,25 +4288,25 @@ textarea:focus {
 ========================================================= */
 
 [data-theme="deuteranopia"] {
-  --theme-bg: #111827;
-  --theme-bg-secondary: #1c2636;
+  --theme-bg: #11271a;
+  --theme-bg-secondary: #1c3627;
 
-  --theme-panel: rgba(22, 31, 45, 0.92);
-  --theme-panel-hover: rgba(35, 47, 66, 0.96);
+  --theme-panel: rgba(22, 45, 32, 0.92);
+  --theme-panel-hover: rgba(35, 66, 48, 0.96);
 
-  --theme-primary: #4da6ff;
-  --theme-primary-hover: #8cc8ff;
+  --theme-primary: #4dff88;
+  --theme-primary-hover: #8cffb2;
   --theme-secondary: #ffb000;
 
   --theme-text: #ffffff;
-  --theme-text-muted: #d9e4f2;
-  --theme-text-dim: #9ba9bb;
+  --theme-text-muted: #d9f2e1;
+  --theme-text-dim: #9bbba6;
 
-  --theme-border: rgba(77, 166, 255, 0.34);
-  --theme-border-strong: rgba(77, 166, 255, 0.68);
+  --theme-border: rgba(77, 255, 136, 0.34);
+  --theme-border-strong: rgba(77, 255, 136, 0.68);
 
   --theme-shadow: rgba(0, 0, 0, 0.6);
-  --theme-glow: rgba(77, 166, 255, 0.3);
+  --theme-glow: rgba(77, 255, 136, 0.3);
   --theme-focus: rgba(255, 176, 0, 0.3);
 }
 
@@ -4398,7 +4398,7 @@ textarea:focus {
 
 .theme-selector-select option {
   color: #ffffff;
-  background: #10182a;
+  background: #102a1b;
 }
 
 
@@ -4623,16 +4623,16 @@ textarea:focus {
   background:
     linear-gradient(
       90deg,
-      rgba(8, 18, 37, 0.96),
-      rgba(16, 41, 74, 0.96)
+      rgba(8, 37, 20, 0.96),
+      rgba(16, 74, 35, 0.96)
     );
 
   backdrop-filter: blur(18px);
 
-  border-bottom: 1px solid rgba(120, 190, 255, 0.16);
+  border-bottom: 1px solid rgba(120, 255, 165, 0.16);
 
   box-shadow:
-    0 0 24px rgba(100, 207, 255, 0.12);
+    0 0 24px rgba(100, 255, 152, 0.12);
 
   overflow: visible;
 }
@@ -4776,7 +4776,7 @@ textarea:focus {
 .nav-links .nav-link:hover,
 .nav-links .admin-nav-link:hover {
   transform: none;
-  background: rgba(100, 207, 255, 0.08);
+  background: rgba(100, 255, 152, 0.08);
   color: #ffffff;
   box-shadow: none;
 }
@@ -4788,14 +4788,14 @@ textarea:focus {
   background:
     linear-gradient(
       180deg,
-      rgba(100, 207, 255, 0.20),
-      rgba(100, 207, 255, 0.10)
+      rgba(100, 255, 152, 0.20),
+      rgba(100, 255, 152, 0.10)
     );
 
-  border-left: 1px solid rgba(100, 207, 255, 0.34);
-  border-right: 1px solid rgba(100, 207, 255, 0.34);
+  border-left: 1px solid rgba(100, 255, 152, 0.34);
+  border-right: 1px solid rgba(100, 255, 152, 0.34);
 
-  color: #bfe8ff;
+  color: #bfffd4;
 }
 
 /* Admin is always a normal inline navigation item. */
@@ -4903,9 +4903,9 @@ textarea:focus {
 
   box-sizing: border-box;
 
-  background: rgba(4, 14, 35, 0.96);
+  background: rgba(4, 35, 17, 0.96);
 
-  border-bottom: 1px solid rgba(100, 207, 255, 0.20);
+  border-bottom: 1px solid rgba(100, 255, 152, 0.20);
 
   position: relative;
   z-index: 10;
@@ -4920,7 +4920,7 @@ textarea:focus {
 
   padding: 8px 16px;
 
-  color: #c9e9ff;
+  color: #c9ffdb;
   text-decoration: none;
 
   border-radius: 8px;
@@ -4933,12 +4933,12 @@ textarea:focus {
 }
 
 .sub-nav-link:hover {
-  background: rgba(100, 207, 255, 0.12);
+  background: rgba(100, 255, 152, 0.12);
   color: #ffffff;
 }
 
 .sub-nav-link.active {
-  background: rgba(100, 207, 255, 0.18);
+  background: rgba(100, 255, 152, 0.18);
   color: #ffffff;
 }
 
@@ -4965,7 +4965,7 @@ textarea:focus {
   padding: 0 30px 0 12px;
 
   color: var(--theme-text);
-  background: rgba(8, 20, 55, 0.90);
+  background: rgba(8, 55, 28, 0.90);
 
   border: 1px solid var(--theme-border);
   border-radius: 10px;
@@ -4990,7 +4990,7 @@ textarea:focus {
 
 .theme-selector-select option {
   color: #ffffff;
-  background: #10182a;
+  background: #102a1b;
 }
 
 /* ---------------------------------------------------------
@@ -5227,14 +5227,14 @@ textarea:focus {
 
 .sub-nav,
 .secondary-nav {
-  background: rgba(4, 14, 35, 0.52) !important;
+  background: rgba(4, 35, 17, 0.52) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom-color: rgba(100, 207, 255, 0.16);
+  border-bottom-color: rgba(100, 255, 152, 0.16);
 }
 
 .theme-selector-select {
-  background: rgba(8, 20, 55, 0.58) !important;
+  background: rgba(8, 55, 28, 0.58) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -5334,8 +5334,8 @@ textarea:focus {
     line-height: 1;
 
     color: #ffffff;
-    background: rgba(8, 20, 45, 0.32);
-    border: 1px solid rgba(100, 207, 255, 0.16);
+    background: rgba(8, 45, 23, 0.32);
+    border: 1px solid rgba(100, 255, 152, 0.16);
     border-radius: 10px;
 
     cursor: pointer;
@@ -5414,12 +5414,12 @@ textarea:focus {
 
     padding: 8px 12px 16px;
 
-    background: rgba(4, 14, 35, 0.92);
+    background: rgba(4, 35, 17, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
-    border-top: 1px solid rgba(100, 207, 255, 0.18);
-    border-bottom: 1px solid rgba(100, 207, 255, 0.18);
+    border-top: 1px solid rgba(100, 255, 152, 0.18);
+    border-bottom: 1px solid rgba(100, 255, 152, 0.18);
 
     box-shadow: 0 18px 35px rgba(0, 0, 0, 0.38);
 
@@ -5434,7 +5434,7 @@ textarea:focus {
 
     padding: 11px 14px;
 
-    color: #dcecff;
+    color: #dcffe8;
     text-decoration: none;
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -5449,7 +5449,7 @@ textarea:focus {
 
   .mobile-menu a:hover,
   .mobile-menu a:active {
-    background: rgba(100, 207, 255, 0.10);
+    background: rgba(100, 255, 152, 0.10);
     color: #ffffff;
   }
 
@@ -5468,7 +5468,7 @@ textarea:focus {
 
     padding: 3px 150px 3px 12px !important;
 
-    background: rgba(4, 14, 35, 0.45) !important;
+    background: rgba(4, 35, 17, 0.45) !important;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 
@@ -5519,7 +5519,7 @@ textarea:focus {
 
     font-size: 0.78rem !important;
 
-    background: rgba(8, 20, 55, 0.55) !important;
+    background: rgba(8, 55, 28, 0.55) !important;
   }
 }
 
@@ -5978,10 +5978,10 @@ textarea:focus {
       18px;
 
     background:
-      rgba(5, 15, 35, 0.32);
+      rgba(5, 35, 18, 0.32);
 
     border-bottom:
-      1px solid rgba(100, 207, 255, 0.1);
+      1px solid rgba(100, 255, 152, 0.1);
 
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -6014,7 +6014,7 @@ textarea:focus {
     min-height: 34px;
 
     background:
-      rgba(7, 20, 48, 0.48);
+      rgba(7, 48, 24, 0.48);
   }
 }
 
@@ -6093,7 +6093,7 @@ textarea:focus {
     border-radius: 10px;
 
     background:
-      rgba(8, 22, 48, 0.88);
+      rgba(8, 48, 25, 0.88);
 
     color: var(--theme-text);
 
@@ -6123,7 +6123,7 @@ textarea:focus {
     border-radius: 16px;
 
     background:
-      rgba(5, 15, 34, 0.98);
+      rgba(5, 34, 17, 0.98);
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -6162,12 +6162,12 @@ textarea:focus {
     background:
       linear-gradient(
         90deg,
-        rgba(7, 18, 39, 0.96),
-        rgba(14, 34, 65, 0.96)
+        rgba(7, 39, 20, 0.96),
+        rgba(14, 65, 35, 0.96)
       ) !important;
 
     border-bottom:
-      1px solid rgba(100, 207, 255, 0.16) !important;
+      1px solid rgba(100, 255, 152, 0.16) !important;
   }
 
 
@@ -6408,13 +6408,13 @@ textarea:focus {
     box-sizing: border-box !important;
 
     background:
-      rgba(5, 16, 37, 0.38) !important;
+      rgba(5, 37, 18, 0.38) !important;
 
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
 
     border-bottom:
-      1px solid rgba(100, 207, 255, 0.12) !important;
+      1px solid rgba(100, 255, 152, 0.12) !important;
 
     overflow: visible !important;
   }
@@ -6476,7 +6476,7 @@ textarea:focus {
     padding: 0 14px !important;
 
     background:
-      rgba(7, 20, 48, 0.56) !important;
+      rgba(7, 48, 24, 0.56) !important;
 
     backdrop-filter: blur(10px) !important;
     -webkit-backdrop-filter: blur(10px) !important;
@@ -6949,11 +6949,11 @@ textarea:focus {
   background:
     linear-gradient(
       180deg,
-      rgba(8, 22, 45, 0.98),
-      rgba(5, 14, 30, 0.99)
+      rgba(8, 45, 23, 0.98),
+      rgba(5, 30, 15, 0.99)
     );
 
-  border-left: 1px solid rgba(120, 190, 255, 0.28);
+  border-left: 1px solid rgba(120, 255, 165, 0.28);
 
   box-shadow:
     -10px 0 35px rgba(0, 0, 0, 0.55);
@@ -6986,7 +6986,7 @@ textarea:focus {
   font-size: 1.15rem;
   font-weight: 700;
 
-  color: #dbeaff;
+  color: #dbffea;
 
   flex-shrink: 0;
 }
@@ -6999,12 +6999,12 @@ textarea:focus {
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(120, 190, 255, 0.22);
+  border: 1px solid rgba(120, 255, 165, 0.22);
   border-radius: 10px;
 
   background: rgba(255, 255, 255, 0.05);
 
-  color: #dbeaff;
+  color: #dbffea;
 
   font-size: 1.2rem;
 
@@ -7035,7 +7035,7 @@ textarea:focus {
   border: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 
-  color: #e8f1ff;
+  color: #e8fff2;
 
   font-family: inherit;
   font-size: 1rem;
@@ -7052,7 +7052,7 @@ textarea:focus {
 
 .mobile-menu-links button:hover,
 .mobile-menu-links button:active {
-  background: rgba(70, 150, 220, 0.12);
+  background: rgba(70, 220, 120, 0.12);
   padding-left: 28px;
 }
 /* =========================================================
@@ -7139,11 +7139,11 @@ textarea:focus {
   background:
     linear-gradient(
       180deg,
-      rgba(8, 22, 45, 0.98),
-      rgba(5, 14, 30, 0.99)
+      rgba(8, 45, 23, 0.98),
+      rgba(5, 30, 15, 0.99)
     ) !important;
 
-  border-left: 1px solid rgba(120, 190, 255, 0.28);
+  border-left: 1px solid rgba(120, 255, 165, 0.28);
 
   box-shadow:
     -12px 0 40px rgba(0, 0, 0, 0.55);
@@ -7165,7 +7165,7 @@ textarea:focus {
 
 .rich-text-editor {
   width: 100%;
-  border: 1px solid #333;
+  border: 1px solid #333333;
   border-radius: 8px;
   overflow: hidden;
   background: #181818;
@@ -7176,12 +7176,12 @@ textarea:focus {
   flex-wrap: wrap;
   gap: 6px;
   padding: 10px;
-  border-bottom: 1px solid #333;
-  background: #222;
+  border-bottom: 1px solid #333333;
+  background: #222222;
 }
 
 .editor-toolbar button {
-  background: #333;
+  background: #333333;
   color: white;
   border: none;
   border-radius: 4px;
@@ -7190,12 +7190,12 @@ textarea:focus {
 }
 
 .editor-toolbar button:hover {
-  background: #444;
+  background: #444444;
 }
 
 .toolbar-divider {
   width: 1px;
-  background: #444;
+  background: #444444;
   margin: 0 4px;
 }
 
@@ -7209,13 +7209,13 @@ textarea:focus {
 
 .message-editor:empty::before {
   content: attr(data-placeholder);
-  color: #777;
+  color: #777777;
 }
 
 .character-count {
   padding: 8px 12px;
-  border-top: 1px solid #333;
-  color: #888;
+  border-top: 1px solid #333333;
+  color: #888888;
   font-size: 12px;
   text-align: right;
 }
@@ -7250,12 +7250,12 @@ textarea:focus {
   min-width: 260px;
 
   border-radius: 12px;
-  border: 2px solid rgba(114, 137, 218, 0.8);
+  border: 2px solid rgba(114, 218, 157, 0.8);
 
   background: linear-gradient(
     135deg,
-    #5865f2,
-    #7289da
+    #58f298,
+    #72da9d
   );
 
   color: white;
@@ -7265,7 +7265,7 @@ textarea:focus {
   font-weight: 800;
 
   box-shadow:
-    0 0 15px rgba(88, 101, 242, 0.4),
+    0 0 15px rgba(88, 242, 152, 0.4),
     inset 0 1px rgba(255, 255, 255, 0.2);
 
   transition:
@@ -7277,7 +7277,7 @@ textarea:focus {
   transform: translateY(-3px) scale(1.03);
 
   box-shadow:
-    0 0 25px rgba(88, 101, 242, 0.7),
+    0 0 25px rgba(88, 242, 152, 0.7),
     inset 0 1px rgba(255, 255, 255, 0.25);
 }
 
@@ -7407,4 +7407,48 @@ textarea:focus {
 }
 .region-card:hover {
   box-shadow: 0 0 18px rgba(80, 190, 95, .20) !important;
+}
+
+
+/* =========================================================
+   TEAM SAGE: FINAL TOP HEADER COLOR OVERRIDE
+   The actual primary header uses .topbar, not .main-nav.
+   Keep this block at the very end of App.css.
+   ========================================================= */
+.topbar,
+.site-header .topbar,
+.site-header {
+  background: linear-gradient(100deg, rgba(3, 25, 17, .99), rgba(7, 49, 30, .98)) !important;
+  border-bottom: 1px solid rgba(112, 220, 132, .38) !important;
+  box-shadow: 0 5px 24px rgba(0, 0, 0, .28), 0 0 18px rgba(57, 170, 83, .12) !important;
+}
+.topbar .logo,
+.topbar .brand,
+.topbar .nav-left,
+.topbar .nav-right,
+.topbar .topbar-right {
+  background: transparent !important;
+}
+.topbar .nav-links > a,
+.topbar .nav-links > button,
+.topbar .nav-links .nav-link,
+.topbar .nav-links .admin-nav-link {
+  background-color: transparent !important;
+  border-color: rgba(112, 220, 132, .16) !important;
+}
+.topbar .nav-links > a:hover,
+.topbar .nav-links > button:hover,
+.topbar .nav-links .nav-link:hover,
+.topbar .nav-links .admin-nav-link:hover {
+  background: rgba(93, 190, 105, .16) !important;
+  color: #efffe9 !important;
+}
+.topbar .nav-links > a.active,
+.topbar .nav-links > button.active,
+.topbar .nav-links .nav-link.active,
+.topbar .nav-links .admin-nav-link.active {
+  background: linear-gradient(180deg, rgba(93, 190, 105, .28), rgba(31, 100, 55, .20)) !important;
+  border-color: rgba(130, 225, 130, .55) !important;
+  color: #d9ffc9 !important;
+  box-shadow: inset 0 0 18px rgba(80, 190, 95, .13) !important;
 }

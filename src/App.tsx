@@ -461,9 +461,14 @@ export default function App() {
             >
               <img
                 src="/images/Whimsicott-banner.jpg"
-                alt="Team SAGE Whimsicott mascot"
+                alt="Whimsicott, the Team SAGE mascot"
                 className="brand-logo"
               />
+
+              <div className="logo-text">
+                <div className="logo-main">Team SAGE</div>
+                <div className="logo-sub">★ Grow Together ★</div>
+              </div>
             </Link>
           </div>
 

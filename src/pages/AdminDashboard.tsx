@@ -15,12 +15,8 @@ export default function AdminDashboard() {
         <Link to="/admin/bounty-dashboard" className="admin-card">🎯 Bounty Dashboard</Link>
         <Link to="/admin/shinywars" className="admin-card">⚔️ Wars Dashboard</Link>
         <Link to="/admin/members" className="admin-card">👥 Manage Members</Link>
-        <Link to="/admin-raids" className="admin-card">Raids and Guides Dashboard</Link>
         <Link to="/admin/awards" className="admin-card">
           🏆 Yearly Awards
-        </Link>
-        <Link to="/admin/fate-daily" className="admin-card">
-          🔥 Faté Daily
         </Link>
         <Link to="/admin/achievements" className="admin-card">
           🏆 Achievements

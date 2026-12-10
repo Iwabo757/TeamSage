@@ -19,7 +19,7 @@ export default function Tools() {
     {
       title: "Shunt Machine",
       description:
-        "Can't decide what to hunt next? Let Fate choose a random shuntable Pokémon for you.",
+        "Can't decide what to hunt next? Let SAGE choose a random shuntable Pokémon for you.",
       icon: "🎰",
       path: "/shunt-machine",
     },
@@ -82,7 +82,7 @@ export default function Tools() {
           max-width: 1100px;
           margin: 0 auto;
           padding: 40px 25px 90px;
-          color: #edf7ff;
+          color: #eff8ef;
         }
 
         /* =========================
@@ -104,16 +104,16 @@ export default function Tools() {
           font-size: 46px;
           font-weight: 950;
           letter-spacing: 4px;
-          color: #edf7ff;
+          color: #eff8ef;
 
           text-shadow:
             0 0 20px
-            rgba(101, 196, 255, 0.2);
+            rgba(105, 190, 105, 0.22);
         }
 
         .tools-header p {
           margin: 10px 0 0;
-          color: #819bb5;
+          color: #9bb79d;
           font-size: 15px;
         }
 
@@ -154,15 +154,15 @@ export default function Tools() {
 
           border:
             1px solid
-            rgba(82, 151, 207, 0.32);
+            rgba(91, 151, 89, 0.38);
 
           border-radius: 20px;
 
           background:
             linear-gradient(
               145deg,
-              rgba(8, 38, 67, 0.95),
-              rgba(3, 20, 39, 0.98)
+              rgba(7, 38, 20, 0.96),
+              rgba(3, 25, 14, 0.98)
             );
 
           box-shadow:
@@ -190,7 +190,7 @@ export default function Tools() {
           border-radius: 50%;
 
           background:
-            rgba(72, 170, 238, 0.06);
+            rgba(83, 185, 87, 0.09);
 
           filter: blur(25px);
 
@@ -202,20 +202,20 @@ export default function Tools() {
             translateY(-5px);
 
           border-color:
-            rgba(101, 190, 246, 0.65);
+            rgba(117, 205, 113, 0.72);
 
           background:
             linear-gradient(
               145deg,
-              rgba(10, 47, 81, 0.98),
-              rgba(3, 22, 43, 0.99)
+              rgba(9, 53, 27, 0.98),
+              rgba(3, 29, 16, 0.99)
             );
 
           box-shadow:
             0 18px 45px
             rgba(0, 0, 0, 0.28),
             0 0 30px
-            rgba(70, 168, 235, 0.08);
+            rgba(87, 190, 88, 0.12);
         }
 
         /* =========================
@@ -246,22 +246,22 @@ export default function Tools() {
 
           border:
             1px solid
-            rgba(100, 178, 230, 0.3);
+            rgba(108, 173, 103, 0.38);
 
           border-radius: 15px;
 
           background:
-            rgba(31, 91, 135, 0.2);
+            rgba(35, 104, 47, 0.24);
 
           font-size: 31px;
 
           box-shadow:
             inset 0 0 18px
-            rgba(66, 157, 218, 0.05);
+            rgba(94, 180, 91, 0.07);
         }
 
         .tool-arrow {
-          color: #6fa9d1;
+          color: #8fc78d;
 
           font-size: 25px;
 
@@ -272,7 +272,7 @@ export default function Tools() {
 
         .tool-card:hover
         .tool-arrow {
-          color: #9bdcff;
+          color: #c1efb9;
 
           transform:
             translateX(4px);
@@ -291,7 +291,7 @@ export default function Tools() {
         .tool-content h2 {
           margin: 0 0 9px;
 
-          color: #e8f5ff;
+          color: #edf7ec;
 
           font-size: 24px;
           font-weight: 900;
@@ -304,7 +304,7 @@ export default function Tools() {
 
           margin: 0;
 
-          color: #829bb4;
+          color: #a0b99e;
 
           font-size: 13px;
 
@@ -324,7 +324,7 @@ export default function Tools() {
 
           margin-top: 22px;
 
-          color: #78c9f5;
+          color: #9cdb91;
 
           font-size: 11px;
           font-weight: 950;

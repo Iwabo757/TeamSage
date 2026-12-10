@@ -270,18 +270,13 @@ export default function App() {
 
     if (
       path === "/" ||
-      path === "/recruitment" ||
-      path === "/fate-daily"
+      path === "/recruitment"
     ) {
       return [
         {
           label: "Home",
           path: "/",
           end: true,
-        },
-        {
-          label: "Faté Daily",
-          path: "/fate-daily",
         },
         {
           label: "Recruitment",
@@ -349,29 +344,6 @@ export default function App() {
         {
           label: "Shiny Wars",
           path: "/events/shinywars",
-        },
-      ];
-    }
-
-    /* RAIDS */
-
-    if (
-      path === "/raid-tracker" ||
-      path === "/raid-overview" ||
-      path === "/raid-builder"
-    ) {
-      return [
-        {
-          label: "My Raid Status",
-          path: "/raid-tracker",
-        },
-        {
-          label: "Raid Overview",
-          path: "/raid-overview",
-        },
-        {
-          label: "Raid Builder",
-          path: "/raid-builder",
         },
       ];
     }
@@ -549,10 +521,6 @@ export default function App() {
                     Home
                   </Link>
 
-                  <Link to="/fate-daily">
-                    Faté Daily
-                  </Link>
-
                   <Link to="/recruitment">
                     Recruitment
                   </Link>
@@ -587,18 +555,6 @@ export default function App() {
 
                   <Link to="/events/shinywars">
                     Shiny Wars
-                  </Link>
-
-                  <Link to="/raid-tracker">
-                    My Raid Status
-                  </Link>
-
-                  <Link to="/raid-overview">
-                    Raid Overview
-                  </Link>
-
-                  <Link to="/raid-builder">
-                    Raid Builder
                   </Link>
 
                   <Link to="/board">
@@ -708,10 +664,6 @@ export default function App() {
 
             <NavLink to="/board">
               Leaderboard
-            </NavLink>
-
-            <NavLink to="/raid-overview">
-              Raids
             </NavLink>
 
             <NavLink to="/tools">

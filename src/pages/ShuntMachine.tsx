@@ -133,11 +133,11 @@ const SEASON_COLORS: Record<
   Season,
   string
 > = {
-  "All Seasons": "#7fc9ff",
+  "All Seasons": "#7fffaa",
   Spring: "#ff8fc7",
   Summer: "#ffd84d",
   Autumn: "#ff9a45",
-  Winter: "#72ddff",
+  Winter: "#72ffa1",
 };
 
 /* ============================================================
@@ -1260,7 +1260,7 @@ export default function ShuntMachine() {
           padding:
             20px 12px 55px;
 
-          color: #dceeff;
+          color: #dcffe8;
 
           overflow-x: hidden;
 
@@ -1270,12 +1270,7 @@ export default function ShuntMachine() {
           background:
             radial-gradient(
               circle at 50% 20%,
-              rgba(
-                70,
-                160,
-                255,
-                0.08
-              ),
+              rgba(70, 255, 132, 0.08),
               transparent 42%
             );
         }
@@ -1307,7 +1302,7 @@ export default function ShuntMachine() {
             center;
 
           color:
-            #7596b4;
+            #75b48a;
 
           font-size:
             10px;
@@ -1345,23 +1340,13 @@ export default function ShuntMachine() {
 
           border:
             1px solid
-            rgba(
-              105,
-              183,
-              255,
-              0.32
-            );
+            rgba(105, 255, 155, 0.32);
 
           background:
-            rgba(
-              4,
-              25,
-              51,
-              0.84
-            );
+            rgba(4, 51, 20, 0.84);
 
           color:
-            #b9d9f6;
+            #b9f6cd;
 
           border-radius:
             10px;
@@ -1412,18 +1397,8 @@ export default function ShuntMachine() {
           background:
             linear-gradient(
               180deg,
-              rgba(
-                20,
-                66,
-                105,
-                0.98
-              ),
-              rgba(
-                4,
-                25,
-                51,
-                0.98
-              )
+              rgba(20, 105, 48, 0.98),
+              rgba(4, 51, 20, 0.98)
             );
 
           box-shadow:
@@ -1473,46 +1448,21 @@ export default function ShuntMachine() {
               in srgb,
               var(--season-color)
                 48%,
-              rgba(
-                77,
-                166,
-                235,
-                0.5
-              )
+              rgba(77, 235, 130, 0.5)
             );
 
           background:
             linear-gradient(
               180deg,
-              rgba(
-                3,
-                22,
-                45,
-                0.98
-              ),
-              rgba(
-                2,
-                15,
-                31,
-                0.99
-              )
+              rgba(3, 45, 17, 0.98),
+              rgba(2, 31, 12, 0.99)
             );
 
           box-shadow:
             0 18px 50px
-              rgba(
-                0,
-                0,
-                0,
-                0.32
-              ),
+              rgba(0, 0, 0, 0.32),
             inset 0 0 35px
-              rgba(
-                0,
-                0,
-                0,
-                0.32
-              );
+              rgba(0, 0, 0, 0.32);
         }
 
         .machine-name {
@@ -1578,20 +1528,10 @@ export default function ShuntMachine() {
 
           border:
             1px solid
-            rgba(
-              110,
-              189,
-              255,
-              0.25
-            );
+            rgba(110, 255, 158, 0.25);
 
           background:
-            rgba(
-              0,
-              9,
-              22,
-              0.68
-            );
+            rgba(0, 22, 7, 0.68);
         }
 
         .reel {
@@ -1611,28 +1551,13 @@ export default function ShuntMachine() {
 
           border:
             1px solid
-            rgba(
-              113,
-              190,
-              255,
-              0.25
-            );
+            rgba(113, 255, 160, 0.25);
 
           background:
             linear-gradient(
               180deg,
-              rgba(
-                3,
-                22,
-                42,
-                0.98
-              ),
-              rgba(
-                2,
-                14,
-                28,
-                0.98
-              )
+              rgba(3, 42, 16, 0.98),
+              rgba(2, 28, 11, 0.98)
             );
         }
 
@@ -1667,12 +1592,7 @@ export default function ShuntMachine() {
           background:
             linear-gradient(
               180deg,
-              rgba(
-                0,
-                8,
-                20,
-                0.92
-              ),
+              rgba(0, 20, 7, 0.92),
               transparent
             );
         }
@@ -1684,12 +1604,7 @@ export default function ShuntMachine() {
           background:
             linear-gradient(
               0deg,
-              rgba(
-                0,
-                8,
-                20,
-                0.92
-              ),
+              rgba(0, 20, 7, 0.92),
               transparent
             );
         }
@@ -1755,12 +1670,7 @@ export default function ShuntMachine() {
             )
             drop-shadow(
               0 5px 8px
-              rgba(
-                0,
-                0,
-                0,
-                0.5
-              )
+              rgba(0, 0, 0, 0.5)
             );
 
           transform:
@@ -1808,12 +1718,7 @@ export default function ShuntMachine() {
           filter:
             drop-shadow(
               0 5px 8px
-              rgba(
-                0,
-                0,
-                0,
-                0.5
-              )
+              rgba(0, 0, 0, 0.5)
             );
         }
 
@@ -1957,7 +1862,7 @@ export default function ShuntMachine() {
             13px;
 
           color:
-            #071421;
+            #072110;
 
           background:
             var(--season-color);
@@ -2029,7 +1934,7 @@ export default function ShuntMachine() {
             center;
 
           color:
-            #87aaca;
+            #87ca9d;
 
           font-size:
             14px;
@@ -2067,35 +1972,20 @@ export default function ShuntMachine() {
               in srgb,
               var(--season-color)
                 38%,
-              rgba(
-                90,
-                171,
-                235,
-                0.4
-              )
+              rgba(90, 235, 138, 0.4)
             );
 
           background:
             linear-gradient(
               180deg,
-              rgba(
-                4,
-                28,
-                54,
-                0.94
-              ),
-              rgba(
-                2,
-                17,
-                35,
-                0.98
-              )
+              rgba(4, 54, 21, 0.94),
+              rgba(2, 35, 13, 0.98)
             );
         }
 
         .result-label {
           color:
-            #83b7df;
+            #83dfa2;
 
           font-size:
             12px;
@@ -2143,7 +2033,7 @@ export default function ShuntMachine() {
             3px;
 
           color:
-            #8ec6f2;
+            #8ef2af;
 
           font-size:
             14px;
@@ -2181,7 +2071,7 @@ export default function ShuntMachine() {
             4px;
 
           color:
-            #8fb7d8;
+            #8fd8a7;
 
           font-size:
             14px;
@@ -2245,23 +2135,13 @@ export default function ShuntMachine() {
 
           border:
             1px solid
-            rgba(
-              93,
-              174,
-              235,
-              0.22
-            );
+            rgba(93, 235, 140, 0.22);
 
           background:
-            rgba(
-              4,
-              26,
-              49,
-              0.72
-            );
+            rgba(4, 49, 19, 0.72);
 
           color:
-            #cce7fb;
+            #ccfbdc;
 
           font-size:
             14px;
@@ -2277,73 +2157,33 @@ export default function ShuntMachine() {
         .season-spring .machine {
           box-shadow:
             0 18px 50px
-              rgba(
-                0,
-                0,
-                0,
-                0.32
-              ),
+              rgba(0, 0, 0, 0.32),
             0 0 35px
-              rgba(
-                255,
-                143,
-                199,
-                0.12
-              );
+              rgba(255, 143, 199, 0.12);
         }
 
         .season-summer .machine {
           box-shadow:
             0 18px 50px
-              rgba(
-                0,
-                0,
-                0,
-                0.32
-              ),
+              rgba(0, 0, 0, 0.32),
             0 0 35px
-              rgba(
-                255,
-                216,
-                77,
-                0.12
-              );
+              rgba(255, 216, 77, 0.12);
         }
 
         .season-autumn .machine {
           box-shadow:
             0 18px 50px
-              rgba(
-                0,
-                0,
-                0,
-                0.32
-              ),
+              rgba(0, 0, 0, 0.32),
             0 0 35px
-              rgba(
-                255,
-                154,
-                69,
-                0.12
-              );
+              rgba(255, 154, 69, 0.12);
         }
 
         .season-winter .machine {
           box-shadow:
             0 18px 50px
-              rgba(
-                0,
-                0,
-                0,
-                0.32
-              ),
+              rgba(0, 0, 0, 0.32),
             0 0 35px
-              rgba(
-                114,
-                221,
-                255,
-                0.12
-              );
+              rgba(114, 255, 161, 0.12);
         }
 
         /* ======================================================

@@ -1409,7 +1409,7 @@ export default function HordeHunter() {
 
         .horde-hunter-subtitle {
           margin: 8px 0 0;
-          color: #b9cce5;
+          color: #b9e5c8;
           font-size: 18px;
         }
 
@@ -1423,28 +1423,28 @@ export default function HordeHunter() {
           margin-bottom: 26px;
 
           border: 1px solid
-            rgba(100, 175, 255, 0.55);
+            rgba(100, 255, 152, 0.55);
 
           border-radius: 14px;
 
           background:
-            rgba(2, 19, 42, 0.85);
+            rgba(2, 42, 15, 0.85);
 
           box-shadow:
             inset 0 0 20px
-              rgba(0, 80, 160, 0.12),
+              rgba(0, 160, 53, 0.12),
             0 0 15px
-              rgba(0, 60, 130, 0.08);
+              rgba(0, 130, 43, 0.08);
         }
 
         .horde-search-wrapper:focus-within {
-          border-color: #7ecbff;
+          border-color: #7effa9;
 
           box-shadow:
             0 0 0 2px
-              rgba(100, 190, 255, 0.15),
+              rgba(100, 255, 152, 0.15),
             0 0 20px
-              rgba(60, 160, 255, 0.12);
+              rgba(60, 255, 125, 0.12);
         }
 
         .horde-search-icon {
@@ -1470,7 +1470,7 @@ export default function HordeHunter() {
         }
 
         .horde-search-input::placeholder {
-          color: #8299b5;
+          color: #82b593;
         }
 
         /* FILTERS */
@@ -1482,7 +1482,7 @@ export default function HordeHunter() {
         .horde-filter-label {
           margin-bottom: 10px;
 
-          color: #8fcaff;
+          color: #8fffb4;
 
           font-size: 13px;
           font-weight: 800;
@@ -1501,12 +1501,12 @@ export default function HordeHunter() {
         .horde-season-button {
           border:
             1px solid
-            rgba(95, 157, 222, 0.45);
+            rgba(95, 222, 137, 0.45);
 
           background:
-            rgba(5, 27, 53, 0.88);
+            rgba(5, 53, 21, 0.88);
 
-          color: #c6daf3;
+          color: #c6f3d5;
 
           border-radius: 12px;
 
@@ -1526,7 +1526,7 @@ export default function HordeHunter() {
 
         .horde-filter-button:hover,
         .horde-season-button:hover {
-          border-color: #72c4ff;
+          border-color: #72ffa1;
           transform: translateY(-1px);
         }
 
@@ -1534,18 +1534,18 @@ export default function HordeHunter() {
         .horde-season-button.active {
           color: white;
 
-          border-color: #83cfff;
+          border-color: #83ffac;
 
           background:
             linear-gradient(
               180deg,
-              rgba(54, 137, 224, 0.9),
-              rgba(27, 85, 153, 0.95)
+              rgba(54, 224, 111, 0.9),
+              rgba(27, 153, 69, 0.95)
             );
 
           box-shadow:
             0 0 18px
-              rgba(63, 161, 255, 0.2);
+              rgba(63, 255, 127, 0.2);
         }
 
         .region-icon {
@@ -1563,7 +1563,7 @@ export default function HordeHunter() {
         }
 
         .season-selected-dot {
-          color: #8fdbff;
+          color: #8fffb4;
           font-size: 9px;
           margin-left: 2px;
         }
@@ -1582,12 +1582,12 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(135, 89, 218, 0.45);
+            rgba(89, 218, 132, 0.45);
 
           background:
-            rgba(28, 13, 61, 0.55);
+            rgba(13, 61, 29, 0.55);
 
-          color: #d8c8f5;
+          color: #c8f5d7;
 
           border-radius: 12px;
 
@@ -1606,14 +1606,14 @@ export default function HordeHunter() {
         }
 
         .horde-exclusive-button:hover {
-          border-color: #c39aff;
+          border-color: #9affbc;
 
           transform:
             translateY(-1px);
 
           box-shadow:
             0 0 15px
-              rgba(135, 89, 218, 0.15);
+              rgba(89, 218, 132, 0.15);
         }
 
         .horde-exclusive-button.active {
@@ -1630,7 +1630,7 @@ export default function HordeHunter() {
 
           box-shadow:
             0 0 18px
-              rgba(151, 100, 224, 0.25);
+              rgba(100, 224, 141, 0.25);
         }
 
         .horde-exclusive-icon {
@@ -1657,12 +1657,12 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(74, 137, 202, 0.35);
+            rgba(74, 202, 117, 0.35);
 
           border-radius: 13px;
 
           background:
-            rgba(4, 24, 48, 0.75);
+            rgba(4, 48, 19, 0.75);
         }
 
         .horde-stat-number {
@@ -1679,7 +1679,7 @@ export default function HordeHunter() {
 
           margin-top: 3px;
 
-          color: #849bb7;
+          color: #84b795;
 
           font-size: 12px;
 
@@ -1699,12 +1699,12 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(135, 89, 218, 0.4);
+            rgba(89, 218, 132, 0.4);
 
           border-radius: 14px;
 
           background:
-            rgba(28, 13, 61, 0.45);
+            rgba(13, 61, 29, 0.45);
         }
 
         .horde-conversion-title {
@@ -1724,7 +1724,7 @@ export default function HordeHunter() {
 
           gap: 12px 22px;
 
-          color: #e5d6ff;
+          color: #d6ffe4;
 
           font-weight: 800;
         }
@@ -1738,12 +1738,12 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(65, 129, 195, 0.42);
+            rgba(65, 195, 108, 0.42);
 
           border-radius: 18px;
 
           background:
-            rgba(3, 25, 51, 0.86);
+            rgba(3, 51, 19, 0.86);
 
           box-shadow:
             0 8px 30px
@@ -1776,7 +1776,7 @@ export default function HordeHunter() {
 
         .horde-route-header:hover {
           background:
-            rgba(34, 92, 151, 0.12);
+            rgba(34, 151, 73, 0.12);
         }
 
         .horde-route-left {
@@ -1792,7 +1792,7 @@ export default function HordeHunter() {
         .horde-route-arrow {
           width: 24px;
 
-          color: #8bd3ff;
+          color: #8bffb2;
 
           font-size: 17px;
 
@@ -1802,7 +1802,7 @@ export default function HordeHunter() {
         .horde-route-region {
           margin-bottom: 2px;
 
-          color: #72bfff;
+          color: #72ffa1;
 
           font-size: 11px;
           font-weight: 900;
@@ -1830,14 +1830,14 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(94, 168, 241, 0.4);
+            rgba(94, 241, 143, 0.4);
 
           border-radius: 999px;
 
-          color: #a8d9ff;
+          color: #a8ffc5;
 
           background:
-            rgba(29, 82, 139, 0.3);
+            rgba(29, 139, 66, 0.3);
 
           font-size: 13px;
           font-weight: 800;
@@ -1849,7 +1849,7 @@ export default function HordeHunter() {
 
           border-top:
             1px solid
-            rgba(70, 125, 180, 0.25);
+            rgba(70, 180, 107, 0.25);
         }
 
         /* POKEMON GRID */
@@ -1877,15 +1877,15 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(67, 130, 194, 0.35);
+            rgba(67, 194, 109, 0.35);
 
           border-radius: 16px;
 
           background:
             linear-gradient(
               180deg,
-              rgba(8, 39, 72, 0.9),
-              rgba(3, 21, 43, 0.95)
+              rgba(8, 72, 29, 0.9),
+              rgba(3, 43, 16, 0.95)
             );
 
           transition:
@@ -1899,7 +1899,7 @@ export default function HordeHunter() {
             translateY(-3px);
 
           border-color:
-            rgba(104, 191, 255, 0.65);
+            rgba(104, 255, 154, 0.65);
 
           box-shadow:
             0 10px 30px
@@ -1961,7 +1961,7 @@ export default function HordeHunter() {
         .horde-pokemon-level {
           margin-top: 5px;
 
-          color: #8da9c5;
+          color: #8dc5a0;
 
           font-size: 13px;
 
@@ -2014,18 +2014,18 @@ export default function HordeHunter() {
           border-radius: 9px;
 
           background:
-            rgba(8, 25, 48, 0.8);
+            rgba(8, 48, 21, 0.8);
 
           border:
             1px solid
-            rgba(65, 116, 166, 0.28);
+            rgba(65, 166, 99, 0.28);
 
           text-align: center;
         }
 
         .horde-chance-box.converted {
           border-color:
-            rgba(151, 100, 224, 0.3);
+            rgba(100, 224, 141, 0.3);
 
           background:
             rgba(57, 27, 91, 0.35);
@@ -2036,7 +2036,7 @@ export default function HordeHunter() {
 
           margin-bottom: 3px;
 
-          color: #7791ad;
+          color: #77ad89;
 
           font-size: 9px;
           font-weight: 900;
@@ -2061,7 +2061,7 @@ export default function HordeHunter() {
 
           border-top:
             1px solid
-            rgba(73, 125, 177, 0.2);
+            rgba(73, 177, 108, 0.2);
 
           padding-top: 10px;
         }
@@ -2078,13 +2078,13 @@ export default function HordeHunter() {
 
           min-height: 25px;
 
-          color: #8ca5c0;
+          color: #8cc09d;
 
           font-size: 11px;
         }
 
         .horde-times strong {
-          color: #bcd2e9;
+          color: #bce9cb;
 
           font-size: 11px;
         }
@@ -2092,7 +2092,7 @@ export default function HordeHunter() {
         .horde-method {
           margin-top: 10px;
 
-          color: #64809c;
+          color: #649c77;
 
           font-size: 10px;
 
@@ -2112,12 +2112,12 @@ export default function HordeHunter() {
 
           border:
             1px solid
-            rgba(68, 126, 184, 0.3);
+            rgba(68, 184, 107, 0.3);
 
           border-radius: 18px;
 
           background:
-            rgba(3, 22, 44, 0.7);
+            rgba(3, 44, 17, 0.7);
 
           text-align: center;
         }
@@ -2138,7 +2138,7 @@ export default function HordeHunter() {
         .horde-empty p {
           margin: 0;
 
-          color: #829bb7;
+          color: #82b794;
         }
 
         /* MOBILE */

@@ -72,6 +72,7 @@ import ShuntMachine from "./pages/ShuntMachine";
 import AlteringCave from "./pages/AlteringCave";
 import CosmeticBuilder from "./pages/CosmeticBuilder";
 import Tools from "./pages/Tools";
+import RaidGuides from "./pages/RaidGuides";
 import AdminAchievements from "./pages/AdminAchievements";
 
 import ThemeSelector from "./components/ThemeSelector";
@@ -881,6 +882,11 @@ export default function App() {
             <Route
               path="/tools"
               element={<Tools />}
+            />
+
+            <Route
+              path="/guides"
+              element={<RaidGuides />}
             />
 
             <Route

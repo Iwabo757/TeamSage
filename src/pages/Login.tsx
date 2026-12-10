@@ -18,7 +18,7 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      <h1>Team Fate Login</h1>
+      <h1>Team SAGE Login</h1>
 
       <button
         className="discord-btn"

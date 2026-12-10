@@ -51,7 +51,7 @@ function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h1>TEAM FATE</h1>
+        <h1>TEAM SAGE</h1>
         <p>PokeMMO Community</p>
 
         <nav>

@@ -222,7 +222,7 @@ function getProfile(
 
   return (
     <div className="page">
-      <h1>Team Fate Events</h1>
+      <h1>Team SAGE Events</h1>
 
 <div className="leaderboard-filters">
   <button

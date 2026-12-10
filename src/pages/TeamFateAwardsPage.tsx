@@ -68,7 +68,7 @@ type HeaderSettings = {
 
 const DEFAULT_HEADER: HeaderSettings = {
   eyebrow: "ONE YEAR. ONE TEAM. COUNTLESS MEMORIES.",
-  title: "TEAM FATÉ ANNIVERSARY AWARDS",
+  title: "TEAM SAGE ANNIVERSARY AWARDS",
   description: "Celebrating the trainers, teammates, and unforgettable moments that made our first year legendary.",
   year_label: "2026 · FIRST ANNIVERSARY",
 };
@@ -283,7 +283,7 @@ export default function TeamFateAwardsPage() {
                 </div>
 
                 <p className="section-description">
-                  Choose any TEAM FATÉ member for each open award. Start typing their name
+                  Choose any TEAM SAGE member for each open award. Start typing their name
                   and select them from the suggestions. You may leave a category blank.
                   Each member gets one vote per category.
                 </p>
@@ -422,7 +422,7 @@ export default function TeamFateAwardsPage() {
             )}
 
             {activeTab === "hall" && <section className="awards-panel">
-              <div className="section-head"><div><span className="section-kicker">TEAM FATÉ HISTORY</span><h2>Hall of Fame</h2></div><span className="section-icon">🏆</span></div>
+              <div className="section-head"><div><span className="section-kicker">TEAM SAGE HISTORY</span><h2>Hall of Fame</h2></div><span className="section-icon">🏆</span></div>
               <p className="section-description">A permanent record of every published winner, the award they earned, and when they received it.</p>
               {(() => {
                 const currentEntries: HallOfFameEntry[] = Object.entries(winners).map(([categoryId, winner]) => {
@@ -457,7 +457,7 @@ export default function TeamFateAwardsPage() {
             </section>}
           </>
         )}
-        <footer className="awards-footer"><span>TEAM FATÉ</span><p>One team. One legacy. Many legends.</p><span className="footer-year">ANNIVERSARY AWARDS · 2026</span></footer>
+        <footer className="awards-footer"><span>TEAM SAGE</span><p>One team. One legacy. Many legends.</p><span className="footer-year">ANNIVERSARY AWARDS · 2026</span></footer>
       </div>
     </main>
   );

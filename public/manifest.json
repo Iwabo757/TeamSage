@@ -1,10 +1,10 @@
 {
-  "name": "Team Fate",
-  "short_name": "Fate",
+  "name": "Team SAGE",
+  "short_name": "SAGE",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#021534",
-  "theme_color": "#021534",
+  "background_color": "#102b1d",
+  "theme_color": "#102b1d",
   "icons": [
     {
       "src": "/icon-192.png",

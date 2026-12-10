@@ -110,7 +110,7 @@ export default function AdminShinyGraveyard() {
   if (staffChecking) return <main className="graveyard-admin"><p>Checking staff access…</p></main>;
   if (!isStaff) return (
     <main className="graveyard-admin">
-      <header className="graveyard-admin-header"><p className="graveyard-admin-kicker">TEAM FATÉ • STAFF ONLY</p><h1>Graveyard Review</h1></header>
+      <header className="graveyard-admin-header"><p className="graveyard-admin-kicker">TEAM SAGE • STAFF ONLY</p><h1>Graveyard Review</h1></header>
       <section className="graveyard-admin-empty"><h2>Access denied</h2><p>This page is only available to officers, commanders, leaders, and admins.</p></section>
     </main>
   );
@@ -125,7 +125,7 @@ export default function AdminShinyGraveyard() {
   return (
     <main className="graveyard-admin">
       <header className="graveyard-admin-header">
-        <p className="graveyard-admin-kicker">TEAM FATÉ • STAFF ONLY</p>
+        <p className="graveyard-admin-kicker">TEAM SAGE • STAFF ONLY</p>
         <h1>Shiny Graveyard Review</h1>
         <p>Honor the stories worth remembering. Review submissions, approve memorials, reject entries, or remove them permanently.</p>
       </header>

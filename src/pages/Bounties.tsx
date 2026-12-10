@@ -189,7 +189,7 @@ const pastBounties =
 
   return (
     <div className="page">
-      <h1>Team Fate Bountys</h1>
+      <h1>Team SAGE Bountys</h1>
 
 <div className="leaderboard-filters">
   <button

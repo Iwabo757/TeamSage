@@ -142,7 +142,7 @@ const tabs = [
   "Type Matchups",
   "Wild Locations",
   "Evolution Tree",
-  "Team Fate",
+  "Team SAGE",
 ] as const;
 
 type Tab = (typeof tabs)[number];
@@ -1987,11 +1987,11 @@ export default function PokemonInfoModal({
                 )}
 
                 {activeTab ===
-                  "Team Fate" && (
+                  "Team SAGE" && (
                   <div className="pokemon-tab-section">
                     <section className="pokemon-info-card">
                       <h3>
-                        Team Fate Collection
+                        Team SAGE Collection
                       </h3>
 
                       <div className="pokemon-info-grid">
@@ -2054,7 +2054,7 @@ export default function PokemonInfoModal({
                         </div>
                       ) : (
                         <p>
-                          No Team Fate owners
+                          No Team SAGE owners
                           yet.
                         </p>
                       )}

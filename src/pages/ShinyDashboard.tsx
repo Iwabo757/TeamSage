@@ -55,7 +55,7 @@ export default function ShinyDashboard() {
   return (
     <div className="page">
       <h1 className="page-title">✨ Shiny Dashboard</h1>
-      <p>Manage the Team Faté Shiny Dex and review member submissions.</p>
+      <p>Manage the Team SAGE Shiny Dex and review member submissions.</p>
 
       <div className="admin-grid" aria-label="Shiny submission overview">
         <div className="admin-card" style={{ textAlign: "center", alignItems: "center" }}>

@@ -115,7 +115,7 @@ export default function Members() {
   return (
     <div className="members-page">
       <h1>
-        👥 Team Fate Members
+        👥 Team SAGE Members
       </h1>
 
       <p>

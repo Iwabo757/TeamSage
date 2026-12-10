@@ -35,10 +35,10 @@ const MANAGER_ROLES = [
 ];
 
 const DEFAULT_CONTENT = `
-<h2>Join Team Fate</h2>
+<h2>Join Team SAGE</h2>
 
 <p>
-Welcome to Team Fate!
+Welcome to Team SAGE!
 </p>
 
 <p>
@@ -113,7 +113,7 @@ export default function AdminRecruitment() {
     useState(false);
 
   const [title, setTitle] =
-    useState("Join Team Fate");
+    useState("Join Team SAGE");
 
   const [content, setContent] =
     useState(DEFAULT_CONTENT);
@@ -242,7 +242,7 @@ export default function AdminRecruitment() {
 
     setTitle(
       page.title ||
-        "Join Team Fate"
+        "Join Team SAGE"
     );
 
     /*
@@ -591,7 +591,7 @@ export default function AdminRecruitment() {
         .update({
           title:
             title.trim() ||
-            "Join Team Fate",
+            "Join Team SAGE",
 
           draft_content:
             editorContent,
@@ -692,7 +692,7 @@ export default function AdminRecruitment() {
 
     const finalTitle =
       title.trim() ||
-      "Join Team Fate";
+      "Join Team SAGE";
 
     const { error } =
       await supabase
@@ -920,7 +920,7 @@ export default function AdminRecruitment() {
                   0.7,
               }}
             >
-              Manage the public Team Fate
+              Manage the public Team SAGE
               recruitment page.
             </p>
           </div>
@@ -1062,7 +1062,7 @@ export default function AdminRecruitment() {
 
             <h1>
               {title ||
-                "Join Team Fate"}
+                "Join Team SAGE"}
             </h1>
 
             {/* CONTENT */}
@@ -1104,7 +1104,7 @@ export default function AdminRecruitment() {
                     event.preventDefault()
                   }
                 >
-                  💬 Join Team Fate Discord
+                  💬 Join Team SAGE Discord
                 </a>
               </div>
             )}
@@ -1147,7 +1147,7 @@ export default function AdminRecruitment() {
                   event.target.value
                 )
               }
-              placeholder="Join Team Fate"
+              placeholder="Join Team SAGE"
               style={{
                 width:
                   "100%",
@@ -1644,7 +1644,7 @@ export default function AdminRecruitment() {
                     event.preventDefault()
                   }
                 >
-                  💬 Join Team Fate Discord
+                  💬 Join Team SAGE Discord
                 </a>
               </div>
             )}

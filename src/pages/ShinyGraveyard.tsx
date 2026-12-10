@@ -153,7 +153,7 @@ export default function ShinyGraveyard() {
       )}
 
       <header className="graveyard-hero">
-        <p className="graveyard-eyebrow">TEAM FATÉ • MEMORIAL GROUNDS</p>
+        <p className="graveyard-eyebrow">TEAM SAGE • MEMORIAL GROUNDS</p>
         <h1>The Shiny Graveyard</h1>
         <p className="graveyard-subtitle">
           Not every shiny makes it home. Here lie the ones that got away.
@@ -185,7 +185,7 @@ export default function ShinyGraveyard() {
         <div className="graveyard-section-heading">
           <span className="graveyard-kicker">HONOR THE LOST</span>
           <h2>Have a Shiny That Got Away?</h2>
-          <p>Give the encounter a place in Team Faté history. Every memorial is reviewed by staff before it appears here.</p>
+          <p>Give the encounter a place in Team SAGE history. Every memorial is reviewed by staff before it appears here.</p>
           <Link className="graveyard-submit-link" to="/shiny-graveyard/submit">🪦 Submit a Lost Shiny</Link>
         </div>
       </section>
@@ -256,7 +256,7 @@ export default function ShinyGraveyard() {
 
       <footer className="graveyard-footer">
         <p>“The rarest lights sometimes fade the fastest.”</p>
-        <span>TEAM FATÉ • NEVER FORGOTTEN</span>
+        <span>TEAM SAGE • NEVER FORGOTTEN</span>
       </footer>
     </div>
   );

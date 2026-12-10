@@ -372,7 +372,7 @@ export default function CosmeticBuilder() {
 
      The current /api/cosmetics catalog is authoritative for
      the item list. The local manifest is only used to attach
-     Team Fate assets/icons when they exist.
+     Team SAGE assets/icons when they exist.
      ======================================================= */
 
   const cosmetics =
@@ -444,7 +444,7 @@ export default function CosmeticBuilder() {
   /* =======================================================
      RENDERER MANIFEST
 
-     The local Team Fate manifest only contains assets that were
+     The local Team SAGE manifest only contains assets that were
      extracted into the pak. The PokeMMO catalog is larger. For any
      catalog item that is not locally extracted, create a lightweight
      renderer entry carrying the real Clothes API ids.

@@ -324,7 +324,7 @@ export default function App() {
     if (path.startsWith("/awards")) {
       return [
         {
-          label: "Team Faté Awards",
+          label: "Team SAGE Awards",
           path: "/awards",
           end: true,
         },
@@ -496,19 +496,15 @@ export default function App() {
               to="/"
               className="brand"
             >
-              <img
-                src="/images/jirachi-banner.jpg"
-                alt="Team Fate"
-                className="brand-logo"
-              />
+              <span className="brand-mark" aria-hidden="true">🌿</span>
 
               <div className="logo-text">
                 <div className="logo-main">
-                  Team Faté
+                  Team SAGE
                 </div>
 
                 <div className="logo-sub">
-                  ★ One Wish. One Faté ★
+                  ★ Grow Together ★
                 </div>
               </div>
             </Link>
@@ -582,7 +578,7 @@ export default function App() {
                   </Link>
 
                   <Link to="/awards">
-                    Team Faté Awards
+                    Team SAGE Awards
                   </Link>
 
                   <Link to="/bounties">

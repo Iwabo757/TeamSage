@@ -424,7 +424,7 @@ export default function Showcase() {
           onClose={() =>
             setSelectedPokemon(null)
           }
-          defaultTab="Team Fate"
+          defaultTab="Team SAGE"
         />
       )}
     </div>

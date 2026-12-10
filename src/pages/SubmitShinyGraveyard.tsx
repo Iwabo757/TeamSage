@@ -101,7 +101,7 @@ export default function SubmitShinyGraveyard() {
 
   return <div className="graveyard-page graveyard-submit-page">
     <header className="graveyard-hero">
-      <p className="graveyard-eyebrow">TEAM FATÉ • MEMORIAL RECORDS</p>
+      <p className="graveyard-eyebrow">TEAM SAGE • MEMORIAL RECORDS</p>
       <h1>Lay a Shiny to Rest</h1>
       <p className="graveyard-subtitle">A lost encounter should never be forgotten.</p>
       <div className="graveyard-divider"><span>✦</span></div>

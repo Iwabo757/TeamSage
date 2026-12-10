@@ -8,7 +8,7 @@ type ThemeOption = {
 const themes: ThemeOption[] = [
   {
     value: "default",
-    label: "Fate Default",
+    label: "SAGE Default",
   },
   {
     value: "protanopia",

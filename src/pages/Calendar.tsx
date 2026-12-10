@@ -605,9 +605,9 @@ export default function Calendar() {
     <div className="calendar-page">
       <div className="calendar-header">
         <div>
-          <div className="calendar-kicker">TEAM FATÉ • STAFF</div>
+          <div className="calendar-kicker">TEAM SAGE • STAFF</div>
           <h1>Event Calendar</h1>
-          <p>Plan, prepare, and schedule upcoming Team Faté events.</p>
+          <p>Plan, prepare, and schedule upcoming Team SAGE events.</p>
         </div>
         <button
           className="calendar-primary"

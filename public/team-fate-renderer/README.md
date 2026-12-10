@@ -1,4 +1,4 @@
-# Team Fate PokeMMO Renderer Assets — Stage 5
+# Team SAGE PokeMMO Renderer Assets — Stage 5
 
 Extracted from addons.pak.
 
@@ -11,6 +11,6 @@ Extracted from addons.pak.
 - renderer.ts provides a browser Canvas renderer
 
 Expected public path:
-`/public/team-fate-renderer/`
+`/public/team-sage-renderer/`
 
 Then import `manifest.json` and `renderer.ts`.

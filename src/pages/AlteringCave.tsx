@@ -302,7 +302,7 @@ export default function AlteringCave() {
        Shiny PNG
 
      This follows the same GIF source and naming
-     logic used by Team Fate Showcase.
+     logic used by Team SAGE Showcase.
   ========================================================= */
 
   function PokemonSprite({

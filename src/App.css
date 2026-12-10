@@ -25,10 +25,10 @@
 .logo-main,
 .champion-name,
 .winner-name {
-  color: #bfe8ff;
+  color: #d5f5d9;
 
   text-shadow:
-    0 0 12px rgba(100,207,255,.5);
+    0 0 12px rgba(93, 190, 115, .42);
 }
 * {
   margin: 0;
@@ -92,8 +92,8 @@ body {
 
   background:
     linear-gradient(
-      rgba(5,10,28,.55),
-      rgba(5,10,28,.85)
+      rgba(5, 24, 14, .72),
+      rgba(5, 18, 11, .91)
     ),
     url("/images/jirachi-sky.jpg");
 
@@ -4226,30 +4226,30 @@ textarea:focus {
    ACCESSIBILITY THEME SYSTEM
 ========================================================= */
 
-/* Default Team Fate theme */
+/* Default Team SAGE forest theme */
 
 :root,
 [data-theme="default"] {
-  --theme-bg: #07152d;
-  --theme-bg-secondary: #0b1d3a;
+  --theme-bg: #071b12;
+  --theme-bg-secondary: #102b1d;
 
-  --theme-panel: rgba(8, 20, 55, 0.88);
-  --theme-panel-hover: rgba(18, 38, 76, 0.94);
+  --theme-panel: rgba(10, 31, 20, 0.90);
+  --theme-panel-hover: rgba(18, 48, 30, 0.95);
 
-  --theme-primary: #64cfff;
-  --theme-primary-hover: #9fdfff;
-  --theme-secondary: #a88cff;
+  --theme-primary: #55b66f;
+  --theme-primary-hover: #91d69e;
+  --theme-secondary: #b4c96b;
 
-  --theme-text: #d8ecff;
-  --theme-text-muted: #9fc4e8;
-  --theme-text-dim: #748a99;
+  --theme-text: #e1f3e3;
+  --theme-text-muted: #b0d0b6;
+  --theme-text-dim: #829b87;
 
-  --theme-border: rgba(100, 207, 255, 0.22);
-  --theme-border-strong: rgba(100, 207, 255, 0.5);
+  --theme-border: rgba(105, 190, 120, 0.24);
+  --theme-border-strong: rgba(105, 190, 120, 0.52);
 
-  --theme-shadow: rgba(0, 0, 0, 0.55);
-  --theme-glow: rgba(100, 207, 255, 0.35);
-  --theme-focus: rgba(100, 207, 255, 0.25);
+  --theme-shadow: rgba(0, 0, 0, 0.58);
+  --theme-glow: rgba(85, 182, 111, 0.30);
+  --theme-focus: rgba(145, 214, 158, 0.25);
 }
 
 
@@ -4462,7 +4462,7 @@ textarea:focus {
 
 /* =========================================================
    ACCESSIBILITY FONT APPLICATION
-   Default theme keeps the original Team Fate typography.
+   Default theme keeps the original Team SAGE typography.
 ========================================================= */
 
 [data-theme="protanopia"],
@@ -4588,7 +4588,7 @@ textarea:focus {
 }
 
 /* =========================================================
-   CLEAN TEAM FATE HEADER
+   CLEAN TEAM SAGE HEADER
    Compact desktop layout:
    Logo | Navigation (including Admin) | Profile
 ========================================================= */
@@ -4662,6 +4662,19 @@ textarea:focus {
   gap: 7px;
 
   text-decoration: none;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(145, 214, 158, .38);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #214d31, #102719);
+  box-shadow: 0 0 18px rgba(85, 182, 111, .18);
+  font-size: 1.65rem;
 }
 
 .logo-image,
@@ -6743,7 +6756,7 @@ textarea:focus {
     gap: 8px !important;
   }
 
-  /* Smaller Team Fate image */
+  /* Smaller Team SAGE image */
   .brand-logo {
     width: 44px !important;
     height: 44px !important;
@@ -6751,7 +6764,7 @@ textarea:focus {
     flex: 0 0 44px !important;
   }
 
-  /* Scale down Team Fate text */
+  /* Scale down Team SAGE text */
   .logo-text {
     transform: scale(0.72) !important;
     transform-origin: left center !important;

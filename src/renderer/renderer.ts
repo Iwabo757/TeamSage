@@ -1,13 +1,13 @@
 // src/renderer/renderer.ts
 //
-// Team Fate cosmetic renderer backed by the same Fiereu/PokeMMO Clothes API
+// Team SAGE cosmetic renderer backed by the same Fiereu/PokeMMO Clothes API
 // used by PokeMMO Hub. The API is responsible for composing every cosmetic
 // and choosing the correct artwork for Front / Back / Side.
 //
 // IMPORTANT:
 // - Do not use local cosmetic frame numbers to decide direction.
 // - Do not use the local manifest layer_index as an API item id.
-// - The Team Fate skin number is NOT part of the Fiereu API URL.
+// - The Team SAGE skin number is NOT part of the Fiereu API URL.
 
 export type CosmeticSlot =
   | "back"
@@ -72,7 +72,7 @@ const API_SCENE: Record<RendererView, number> = {
 const API_VERSION = 2;
 const API_GENDER = 1;
 
-// Fiereu URL parameter slots. These are NOT the Team Fate local layer indexes.
+// Fiereu URL parameter slots. These are NOT the Team SAGE local layer indexes.
 // URL order is: back / bicycle / eyes / face / gloves / hair / hat / legs /
 // shoes / top.
 const API_SLOT: Record<CosmeticSlot, number> = {
@@ -239,11 +239,11 @@ async function loadApiCatalog(): Promise<ApiCatalog> {
   return apiCatalogPromise;
 }
 
-// Names present in the Team Fate pak that intentionally differ from the
+// Names present in the Team SAGE pak that intentionally differ from the
 // current English cosmetic names used by PokeMMO's item catalog.
 // A small set of cosmetics that are present in the current PokeMMO game
 // catalog but are missing from the older PokeMMO Hub item.json mirror.
-// These are Fiereu/PokeMMO cosmetic item IDs, not Team Fate layer indexes.
+// These are Fiereu/PokeMMO cosmetic item IDs, not Team SAGE layer indexes.
 const KNOWN_FIEREU_IDS: Record<string, number[]> = {
   // Older/newer cosmetics where we know both namespaces.
   // Fiereu expects the internal PokeMMO item id for these older entries.
@@ -288,7 +288,7 @@ const NAME_ALIASES: Record<string, string[]> = {
     "yellow xmas stocking",
   ],
 
-  // Compatibility with older Team Fate manifest names.
+  // Compatibility with older Team SAGE manifest names.
   "mermaid hair crown": ["mermaid hair (alt)"],
   scene: ["reverse scene"],
 };
@@ -476,7 +476,7 @@ function buildApiUrl(
 
   // Route the Fiereu image through our same-origin proxy. This preserves the
   // exact Fiereu composition while avoiding browser CORS failures when the
-  // image is drawn to a canvas for Team Fate color controls.
+  // image is drawn to a canvas for Team SAGE color controls.
   return `/api/pokemmo-clothes?${params.toString()}`;
 }
 
@@ -632,7 +632,7 @@ function tintKeyedLayer(
     }
 
     // The extracted renderer marks colorable pixels with the same magenta key
-    // used by the old Team Fate compositor. Recolor only those pixels; all
+    // used by the old Team SAGE compositor. Recolor only those pixels; all
     // accessory/detail pixels remain untouched.
     data[i] = rgb.r;
     data[i + 1] = rgb.g;
@@ -749,7 +749,7 @@ async function renderApiView(
   context.drawImage(image, 0, 0, width, height);
   removeChromaKey(context, width, height);
 
-  // Fiereu supplies the complete composition. To retain the old Team Fate
+  // Fiereu supplies the complete composition. To retain the old Team SAGE
   // color controls without locally composing cosmetics, isolate each selected
   // colorable slot by comparing the API render with that slot removed.
   const colorableSlots: Array<keyof CosmeticTints> = [

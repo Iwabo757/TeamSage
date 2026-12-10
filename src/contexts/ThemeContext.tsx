@@ -21,7 +21,7 @@ const ThemeContext = createContext<
   ThemeContextType | undefined
 >(undefined);
 
-const THEME_STORAGE_KEY = "team-fate-theme";
+const THEME_STORAGE_KEY = "team-sage-theme";
 
 type ThemeProviderProps = {
   children: ReactNode;

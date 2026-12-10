@@ -47,9 +47,9 @@ const ADMIN_DISCORD_IDS =
    ============================================================ */
 
 const DEFAULT_CONTENT = `
-<h2>Join Team Fate</h2>
+<h2>Join Team SAGE</h2>
 <p>
-  Welcome to Team Fate!
+  Welcome to Team SAGE!
 </p>
 <p>
   We are always looking for active and friendly members to join our community.
@@ -160,7 +160,7 @@ export default function Recruitment() {
     useState(false);
 
   const [title, setTitle] =
-    useState("Join Team Fate");
+    useState("Join Team SAGE");
 
   const [discordUrl, setDiscordUrl] =
     useState("");
@@ -261,7 +261,7 @@ export default function Recruitment() {
     if (!data) {
       setPage({
         id: PAGE_ID,
-        title: "Join Team Fate",
+        title: "Join Team SAGE",
         content: DEFAULT_CONTENT,
         draft_content: null,
         banner_url: null,
@@ -270,7 +270,7 @@ export default function Recruitment() {
         updated_by: null,
       });
 
-      setTitle("Join Team Fate");
+      setTitle("Join Team SAGE");
       setDraftContent(DEFAULT_CONTENT);
       setBannerUrl("");
       setDiscordUrl("");
@@ -285,7 +285,7 @@ export default function Recruitment() {
     setPage(loadedPage);
 
     setTitle(
-      loadedPage.title || "Join Team Fate"
+      loadedPage.title || "Join Team SAGE"
     );
 
     setDraftContent(
@@ -596,7 +596,7 @@ export default function Recruitment() {
       .update({
         title:
           title.trim() ||
-          "Join Team Fate",
+          "Join Team SAGE",
 
         draft_content: content,
 
@@ -667,7 +667,7 @@ export default function Recruitment() {
 
     const cleanTitle =
       title.trim() ||
-      "Join Team Fate";
+      "Join Team SAGE";
 
     const { error } = await supabase
       .from("recruitment_page")
@@ -779,7 +779,7 @@ export default function Recruitment() {
 
   const publicTitle =
     page?.title ||
-    "Join Team Fate";
+    "Join Team SAGE";
 
   const publicContent =
     page?.content ||
@@ -841,7 +841,7 @@ export default function Recruitment() {
                   event.target.value
                 )
               }
-              placeholder="Join Team Fate"
+              placeholder="Join Team SAGE"
             />
 
             {/* BANNER */}
@@ -1114,7 +1114,7 @@ export default function Recruitment() {
                     event.preventDefault()
                   }
                 >
-                  💬 Join Team Fate Discord
+                  💬 Join Team SAGE Discord
                 </a>
 
               </div>
@@ -1139,7 +1139,7 @@ export default function Recruitment() {
 
                 <h2>
                   {title ||
-                    "Join Team Fate"}
+                    "Join Team SAGE"}
                 </h2>
 
                 <div
@@ -1160,7 +1160,7 @@ export default function Recruitment() {
                     rel="noreferrer"
                     className="discord-button"
                   >
-                    💬 Join Team Fate Discord
+                    💬 Join Team SAGE Discord
                   </a>
                 )}
 
@@ -1272,7 +1272,7 @@ export default function Recruitment() {
       rel="noreferrer"
       className="discord-button"
     >
-      💬 Join Team Fate Discord
+      💬 Join Team SAGE Discord
     </a>
 
     <img

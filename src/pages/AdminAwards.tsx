@@ -59,7 +59,7 @@ type Tab = "ballots" | "results" | "audit" | "header";
 
 const DEFAULT_HEADER: HeaderSettings = {
   eyebrow: "ONE YEAR. ONE TEAM. COUNTLESS MEMORIES.",
-  title: "TEAM FATÉ ANNIVERSARY AWARDS",
+  title: "TEAM SAGE ANNIVERSARY AWARDS",
   description: "Celebrating the trainers, teammates, and unforgettable moments that made our first year legendary.",
   year_label: "2026 · FIRST ANNIVERSARY",
 };
@@ -937,7 +937,7 @@ export default function AdminAwards() {
         )}
 
         <footer className="awards-footer">
-          <span>TEAM FATÉ</span>
+          <span>TEAM SAGE</span>
           <p>One team. One legacy. Many legends.</p>
           <span className="footer-year">
             STAFF AWARDS CONTROL CENTER

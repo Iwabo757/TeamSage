@@ -241,7 +241,7 @@ export default function Leaderboard() {
       /*
        * Keep every shiny loaded.
        * This is important because when a
-       * Pokémon is clicked, its Team Fate
+       * Pokémon is clicked, its Team SAGE
        * tab should show every owner and
        * every uploaded screenshot.
        */
@@ -642,7 +642,7 @@ export default function Leaderboard() {
           onClose={() =>
             setSelectedPokemon(null)
           }
-          defaultTab="Team Fate"
+          defaultTab="Team SAGE"
         />
       )}
     </div>

@@ -7454,14 +7454,46 @@ textarea:focus {
 }
 
 
-/* Home shiny ticker cards: let the forest background show through */
+
+/* =========================================================
+   TEAM SAGE HOMEPAGE: EXTRA-TRANSPARENT GLASS CARDS
+   Keep this block at the VERY END of App.css.
+========================================================= */
+
+/* Welcome message panel */
+.home-page .welcome-card,
+.home-page .welcome-card.card,
+.welcome-card.home-welcome-card {
+  background: rgba(3, 22, 14, 0.08) !important;
+  background-color: rgba(3, 22, 14, 0.08) !important;
+  border: 1px solid rgba(120, 210, 130, 0.20) !important;
+  box-shadow: 0 0 12px rgba(20, 100, 45, 0.045) !important;
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+}
+
+/* Scrolling shiny-history cards */
+.home-page .home-ticker .home-ticker-card,
+.home-page .home-ticker .card.home-ticker-card,
 .home-ticker .home-ticker-card,
-.home-ticker .card.home-ticker-card {
-  background: rgba(4, 30, 21, 0.18) !important;
-  border: 1px solid rgba(120, 210, 130, 0.24) !important;
-  box-shadow:
-    0 0 16px rgba(20, 100, 45, 0.08),
-    inset 0 0 14px rgba(150, 230, 150, 0.015) !important;
-  backdrop-filter: blur(4px) !important;
-  -webkit-backdrop-filter: blur(4px) !important;
+.home-ticker .card.home-ticker-card,
+.home-ticker-card {
+  background: rgba(3, 22, 14, 0.08) !important;
+  background-color: rgba(3, 22, 14, 0.08) !important;
+  border: 1px solid rgba(120, 210, 130, 0.20) !important;
+  box-shadow: 0 0 12px rgba(20, 100, 45, 0.045) !important;
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+}
+
+.home-page .home-ticker .card {
+  background-color: rgba(3, 22, 14, 0.08) !important;
+}
+
+/* Keep hover states transparent too. */
+.home-page .home-ticker .home-ticker-card:hover,
+.home-page .home-ticker .card.home-ticker-card:hover {
+  background: rgba(3, 22, 14, 0.10) !important;
+  background-color: rgba(3, 22, 14, 0.10) !important;
+  box-shadow: 0 0 16px rgba(45, 150, 70, 0.10) !important;
 }

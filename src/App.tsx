@@ -32,11 +32,13 @@ import Events from "./pages/Events";
 import TeamFateAwardsPage from "./pages/TeamFateAwardsPage";
 
 import Login from "./pages/Login";
+import AccountSetup from "./pages/AccountSetup";
 import Profile from "./pages/Profile";
 
 import AdminDashboard from "./pages/AdminDashboard";
 
 import ManageMembers from "./pages/ManageMembers";
+import AdminAccountApprovals from "./pages/AdminAccountApprovals";
 import EventDashboard from "./pages/EventDashboard";
 import Calendar from "./pages/Calendar";
 import SeasonControl from "./pages/SeasonControl";
@@ -81,8 +83,9 @@ type ProfileData = {
   id: string;
   username: string;
   nickname?: string;
-  avatar_url: string;
+  avatar_url: string | null;
   role: string;
+  account_status: "pending" | "approved" | "rejected";
 };
 
 type SubNavItem = {
@@ -96,6 +99,7 @@ export default function App() {
 
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
 
   const mobileNavRef = useRef<HTMLDivElement>(null);
   /* =========================================================
@@ -156,72 +160,37 @@ export default function App() {
   ========================================================= */
 
   async function loadProfile() {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
-    if (!user) {
+      if (!user) {
+        setProfile(null);
+        return;
+      }
+
+      // Profiles are created only by the trusted auth.users database trigger.
+      // Never create or upsert profiles from the browser.
+      const { data: profileData, error } = await supabase
+        .from("profiles")
+        .select("id, username, nickname, avatar_url, role, account_status")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error || !profileData) {
+        console.error("Unable to load account profile:", error);
+        setProfile(null);
+        await supabase.auth.signOut();
+        return;
+      }
+
+      setProfile(profileData as ProfileData);
+    } catch (error) {
+      console.error("Authentication check failed:", error);
       setProfile(null);
-      return;
-    }
-
-    const { data: existingProfile } =
-      await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .single();
-
-    /* First Login */
-
-    if (!existingProfile) {
-      await supabase
-        .from("profiles")
-        .insert({
-          id: user.id,
-          username:
-            user.user_metadata.name,
-          discord_name:
-            user.user_metadata.name,
-          avatar_url:
-            user.user_metadata.avatar_url,
-          discord_id:
-            user.user_metadata.provider_id,
-          role: "guest",
-        });
-    }
-
-    /* Update Discord Information
-       Role is intentionally NOT updated here */
-
-    await supabase
-      .from("profiles")
-      .upsert(
-        {
-          id: user.id,
-          username:
-            user.user_metadata.name,
-          discord_name:
-            user.user_metadata.name,
-          avatar_url:
-            user.user_metadata.avatar_url,
-          discord_id:
-            user.user_metadata.provider_id,
-        },
-        {
-          onConflict: "id",
-        }
-      );
-
-    const { data: profileData } =
-      await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .single();
-
-    if (profileData) {
-      setProfile(profileData);
+    } finally {
+      setAuthLoading(false);
     }
   }
 
@@ -760,6 +729,28 @@ export default function App() {
 
         <main className="content">
 
+          {authLoading ? (
+            <section className="account-status-panel">
+              <h2>Checking your SAGE account...</h2>
+            </section>
+          ) : profile && profile.account_status !== "approved" ? (
+            <section className="account-status-panel">
+              {profile.account_status === "pending" ? (
+                <>
+                  <h2>Application Pending</h2>
+                  <p>Your SAGE account is waiting for staff approval.</p>
+                  <p>You will be able to access the member area once your application is approved.</p>
+                </>
+              ) : (
+                <>
+                  <h2>Application Not Approved</h2>
+                  <p>Your SAGE account application was not approved.</p>
+                  <p>Please contact a SAGE staff member if you have questions.</p>
+                </>
+              )}
+              <button onClick={handleLogout}>Log Out</button>
+            </section>
+          ) : (
           <Routes>
 
             {/* HOME */}
@@ -899,6 +890,11 @@ export default function App() {
               element={<Login />}
             />
 
+            <Route
+              path="/account-setup"
+              element={<AccountSetup />}
+            />
+
 
             {/* =================================================
                 ADMIN
@@ -985,6 +981,11 @@ export default function App() {
               element={<ManageMembers />}
             />
 
+            <Route
+              path="/admin/account-approvals"
+              element={<AdminAccountApprovals />}
+            />
+
 
             {/* ADMIN BOUNTIES */}
 
@@ -1059,6 +1060,7 @@ export default function App() {
             />
 
           </Routes>
+          )}
 
         </main>
 

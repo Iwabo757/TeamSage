@@ -7586,3 +7586,53 @@ html body .home-page .home-ticker > div > div {
   backdrop-filter: none !important;
   filter: none !important;
 }
+
+
+
+/* =========================================================
+   MATCH THE REST OF THE HOME PAGE TRANSPARENCY
+   Monthly legendary rotation panel, both legendary cards,
+   and the four homepage statistic cards.
+========================================================= */
+
+html body .home-page .current-legendaries,
+html body .home-page .current-legendaries::before,
+html body .home-page .current-legendaries::after,
+html body .home-page .current-legendary-card,
+html body .home-page .current-legendary-card::before,
+html body .home-page .current-legendary-card::after,
+html body .home-page .stats,
+html body .home-page .stats .card,
+html body .home-page .stats .card::before,
+html body .home-page .stats .card::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep the same subtle green outline used on the welcome/ticker panels. */
+html body .home-page .current-legendaries,
+html body .home-page .current-legendary-card,
+html body .home-page .stats .card {
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+}
+
+/* Preserve the legendary sprites' own glow without adding card blur. */
+html body .home-page .current-legendary-card img {
+  filter: drop-shadow(0 0 12px rgba(126, 255, 143, 0.22)) !important;
+}
+
+/* Hover must not bring back a filled card surface. */
+html body .home-page .current-legendary-card:hover,
+html body .home-page .stats .card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 0 10px rgba(65, 190, 85, 0.06) !important;
+}

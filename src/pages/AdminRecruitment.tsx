@@ -350,6 +350,52 @@ export default function AdminRecruitment() {
     editor.focus();
   }
 
+  function applyFontSize(size: string) {
+    const editor = editorRef.current;
+    const selection = window.getSelection();
+    const savedRange = selectionRangeRef.current;
+
+    if (!editor || !selection || !savedRange) {
+      setStatus("Click in the editor and highlight text before choosing a font size.");
+      setStatusType("error");
+      return;
+    }
+
+    editor.focus();
+    selection.removeAllRanges();
+    selection.addRange(savedRange);
+
+    const range = selection.getRangeAt(0);
+    const sizeSpan = document.createElement("span");
+    sizeSpan.style.fontSize = `${size}px`;
+
+    if (range.collapsed) {
+      // Apply the chosen size to text typed from the current caret onward.
+      sizeSpan.appendChild(document.createTextNode("\u200B"));
+      range.insertNode(sizeSpan);
+
+      const caret = document.createRange();
+      caret.setStart(sizeSpan.firstChild!, 1);
+      caret.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(caret);
+    } else {
+      // Wrap the highlighted content while preserving its existing formatting.
+      sizeSpan.appendChild(range.extractContents());
+      range.insertNode(sizeSpan);
+
+      const caret = document.createRange();
+      caret.selectNodeContents(sizeSpan);
+      caret.collapse(false);
+      selection.removeAllRanges();
+      selection.addRange(caret);
+    }
+
+    selectionRangeRef.current = null;
+    syncEditor();
+    editor.focus();
+  }
+
   /*
    * ============================================================
    * FORMATTING
@@ -1368,6 +1414,42 @@ export default function AdminRecruitment() {
                 <option value="Arial" style={{ color: "#111" }}>Arial</option>
                 <option value="Georgia" style={{ color: "#111" }}>Georgia</option>
                 <option value="Verdana" style={{ color: "#111" }}>Verdana</option>
+              </select>
+
+              <select
+                aria-label="Apply font size to selected text"
+                defaultValue=""
+                onMouseDown={rememberEditorSelection}
+                onFocus={rememberEditorSelection}
+                onChange={(event) => {
+                  if (event.target.value) {
+                    applyFontSize(event.target.value);
+                    event.target.value = "";
+                  }
+                }}
+                style={{
+                  minWidth: "112px",
+                  height: "34px",
+                  padding: "0 9px",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(255,255,255,.15)",
+                  background: "rgba(0,0,0,.35)",
+                  color: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                <option value="" style={{ color: "#111" }}>Font size...</option>
+                <option value="12" style={{ color: "#111" }}>12 px</option>
+                <option value="14" style={{ color: "#111" }}>14 px</option>
+                <option value="16" style={{ color: "#111" }}>16 px</option>
+                <option value="18" style={{ color: "#111" }}>18 px</option>
+                <option value="20" style={{ color: "#111" }}>20 px</option>
+                <option value="24" style={{ color: "#111" }}>24 px</option>
+                <option value="28" style={{ color: "#111" }}>28 px</option>
+                <option value="32" style={{ color: "#111" }}>32 px</option>
+                <option value="36" style={{ color: "#111" }}>36 px</option>
+                <option value="42" style={{ color: "#111" }}>42 px</option>
+                <option value="48" style={{ color: "#111" }}>48 px</option>
               </select>
 
               <ToolbarButton

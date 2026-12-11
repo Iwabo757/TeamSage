@@ -45,7 +45,6 @@ export default function AccountSetup() {
         setError("This account is not approved for member access. Please contact SAGE staff.");
       } else {
         setUserId(user.id);
-        setUsername(profile.username || "");
         setPokemmoUsername(profile.pokemmo_username || "");
       }
       setLoading(false);
@@ -69,8 +68,8 @@ export default function AccountSetup() {
       setError("Enter a valid PokeMMO username (1 to 32 characters).");
       return;
     }
-    if (password.length < 8 || password.length > 72) {
-      setError("Password must be between 8 and 72 characters.");
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters.");
       return;
     }
     if (password !== confirmPassword) {
@@ -80,17 +79,37 @@ export default function AccountSetup() {
 
     setBusy(true);
     try {
-      const { data, error: functionError } = await supabase.functions.invoke("migrate-discord-account", {
-        body: { username: cleanUsername, pokemmoUsername: cleanPokeMMO, password },
-      });
-      if (functionError) throw functionError;
-      if (!data?.success) throw new Error(data?.error || "Account setup failed. Please contact SAGE staff.");
+      // The Edge Function verifies this existing Discord session and updates
+      // the same Auth user. This preserves the existing UUID and linked records.
+      const { data, error: migrationError } = await supabase.functions.invoke(
+        "migrate-discord-account",
+        {
+          body: {
+            username: cleanUsername,
+            pokemmoUsername: cleanPokeMMO,
+            password,
+          },
+        }
+      );
+
+      if (migrationError) {
+        let detail = migrationError.message;
+        try {
+          const response = await migrationError.context?.json();
+          if (response?.error) detail = response.error;
+        } catch {
+          // Keep the SDK error message if the response is not JSON.
+        }
+        throw new Error(detail);
+      }
+      if (data?.error) throw new Error(data.error);
+      if (!data?.success) throw new Error("The account migration did not complete. Please contact SAGE staff.");
 
       await supabase.auth.signOut();
+      setMessage(data.message || "Your SAGE login is set up. You can now sign in with your new username and password.");
       setPassword("");
       setConfirmPassword("");
-      setMessage("Your SAGE login is ready. You can now sign in using your new username and password.");
-      window.setTimeout(() => navigate("/login"), 1800);
+      window.setTimeout(() => navigate("/login"), 2200);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Account setup failed. Please try again or contact staff.");
     } finally {
@@ -110,8 +129,8 @@ export default function AccountSetup() {
         <form onSubmit={handleSubmit} style={{ display: "grid", gap: 14 }}>
           <label>New SAGE Username<input value={username} onChange={(e) => setUsername(e.target.value)} minLength={3} maxLength={32} required autoComplete="username" /></label>
           <label>PokeMMO Username<input value={pokemmoUsername} onChange={(e) => setPokemmoUsername(e.target.value)} maxLength={32} required /></label>
-          <label>New Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
-          <label>Confirm Password<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
+          <label>New Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required autoComplete="new-password" /></label>
+          <label>Confirm Password<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} required autoComplete="new-password" /></label>
           <button type="submit" disabled={busy}>{busy ? "Setting up account..." : "Save Username & Password"}</button>
         </form>
       )}

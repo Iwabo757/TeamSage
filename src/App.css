@@ -7452,3 +7452,16 @@ textarea:focus {
   color: #d9ffc9 !important;
   box-shadow: inset 0 0 18px rgba(80, 190, 95, .13) !important;
 }
+
+
+/* Home shiny ticker cards: let the forest background show through */
+.home-ticker .home-ticker-card,
+.home-ticker .card.home-ticker-card {
+  background: rgba(4, 30, 21, 0.18) !important;
+  border: 1px solid rgba(120, 210, 130, 0.24) !important;
+  box-shadow:
+    0 0 16px rgba(20, 100, 45, 0.08),
+    inset 0 0 14px rgba(150, 230, 150, 0.015) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}

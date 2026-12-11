@@ -105,20 +105,66 @@ async function updateNickname(
     id: string,
     join_date: string
   ) {
-    const { error } =
-      await supabase
-        .from("profiles")
-        .update({
-          join_date,
-        })
-        .eq("id", id);
+    // A cleared HTML date input returns an empty string.
+    // Supabase date columns require a valid date or null, never "".
+    const normalizedJoinDate = join_date.trim() || null;
+
+    if (normalizedJoinDate !== null) {
+      // HTML date inputs provide YYYY-MM-DD. Reject malformed values
+      // before sending them to the PostgreSQL date column.
+      const match = normalizedJoinDate.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+
+      if (!match) {
+        alert("Please enter a valid join date.");
+        return;
+      }
+
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const isLeapYear =
+        year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      const daysInMonth = [
+        31,
+        isLeapYear ? 29 : 28,
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+      ][month - 1];
+
+      if (
+        year < 1 ||
+        month < 1 ||
+        month > 12 ||
+        !daysInMonth ||
+        day < 1 ||
+        day > daysInMonth
+      ) {
+        alert("Please enter a valid join date.");
+        return;
+      }
+    }
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        join_date: normalizedJoinDate,
+      })
+      .eq("id", id);
 
     if (error) {
       alert(error.message);
       return;
     }
 
-    loadMembers();
+    await loadMembers();
   }
 
   async function deleteMember(

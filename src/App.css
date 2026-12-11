@@ -7458,67 +7458,198 @@ textarea:focus {
 
 
 /* =========================================================
-   TEAM SAGE TYPOGRAPHY
-   Bubblegum Sans: headings and page/section titles
-   Chewy: paragraphs, menus, descriptions and interface text
+   TEAM SAGE HOMEPAGE: TRUE TRANSPARENT PANELS
+   No tinted fill and no backdrop blur. The forest image should
+   remain sharp and visible directly behind these elements.
+   Keep this block at the very end of App.css.
 ========================================================= */
 
+.home-page .welcome-card,
+.home-page .welcome-card.card,
+.home-page .card.welcome-card,
+.welcome-card.home-welcome-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+  box-shadow: none !important;
+}
+
+/* Ticker shell stays clear. */
+.home-page .home-ticker,
+.home-page .home-ticker-track {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Cover the possible card classes used by the home ticker only. */
+.home-page .home-ticker > *,
+.home-page .home-ticker .card,
+.home-page .home-ticker .shiny-card,
+.home-page .home-ticker .ticker-card,
+.home-page .home-ticker .home-ticker-card,
+.home-page .home-ticker .shiny-ticker-card,
+.home-page .ticker-card,
+.home-page .home-ticker-card,
+.home-page .shiny-ticker-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep a subtle green outline without filling the cards. */
+.home-page .home-ticker .card,
+.home-page .home-ticker .shiny-card,
+.home-page .home-ticker .ticker-card,
+.home-page .home-ticker .home-ticker-card,
+.home-page .home-ticker .shiny-ticker-card,
+.home-page .ticker-card,
+.home-page .home-ticker-card,
+.home-page .shiny-ticker-card {
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+}
+
+/* Hover must not reintroduce a fill, blur, or dark shadow. */
+.home-page .welcome-card:hover,
+.home-page .home-ticker .card:hover,
+.home-page .home-ticker .shiny-card:hover,
+.home-page .home-ticker .ticker-card:hover,
+.home-page .home-ticker .home-ticker-card:hover,
+.home-page .home-ticker .shiny-ticker-card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 0 12px rgba(65, 190, 85, 0.08) !important;
+}
+
+
+
+/* =========================================================
+   FIX: HOME TRANSPARENCY (exact JSX classes)
+   HomeTicker renders each item as: class="card home-ticker-card".
+   This override intentionally targets those exact elements and
+   beats the global .card { ... !important } rule.
+========================================================= */
+
+html body .home-page .welcome-card,
+html body .home-page .welcome-card::before,
+html body .home-page .welcome-card::after,
+html body .home-page .home-ticker-card,
+html body .home-page .home-ticker-card.card,
+html body .home-page .home-ticker-card::before,
+html body .home-page .home-ticker-card::after,
+html body .home-page .home-ticker,
+html body .home-page .home-ticker::before,
+html body .home-page .home-ticker::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Retain only a fine green outline around the visible panels. */
+html body .home-page .welcome-card,
+html body .home-page .home-ticker-card,
+html body .home-page .home-ticker-card.card {
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+}
+
+/* No hover state may restore a tinted or blurred surface. */
+html body .home-page .welcome-card:hover,
+html body .home-page .home-ticker-card:hover,
+html body .home-page .home-ticker-card.card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: 0 0 10px rgba(65, 190, 85, 0.06) !important;
+}
+
+/* Ensure the scrolling track itself never paints a surface. */
+html body .home-page .home-ticker > div,
+html body .home-page .home-ticker > div > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+}
+
+
+
+/* =========================================================
+   MATCH THE REST OF THE HOME PAGE TRANSPARENCY
+   Monthly legendary rotation panel, both legendary cards,
+   and the four homepage statistic cards.
+========================================================= */
+
+html body .home-page .current-legendaries,
+html body .home-page .current-legendaries::before,
+html body .home-page .current-legendaries::after,
+html body .home-page .current-legendary-card,
+html body .home-page .current-legendary-card::before,
+html body .home-page .current-legendary-card::after,
+html body .home-page .stats,
+html body .home-page .stats .card,
+html body .home-page .stats .card::before,
+html body .home-page .stats .card::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep the same subtle green outline used on the welcome/ticker panels. */
+html body .home-page .current-legendaries,
+html body .home-page .current-legendary-card,
+html body .home-page .stats .card {
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+}
+
+/* Preserve the legendary sprites' own glow without adding card blur. */
+html body .home-page .current-legendary-card img {
+  filter: drop-shadow(0 0 12px rgba(126, 255, 143, 0.22)) !important;
+}
+
+/* Hover must not bring back a filled card surface. */
+html body .home-page .current-legendary-card:hover,
+html body .home-page .stats .card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 0 10px rgba(65, 190, 85, 0.06) !important;
+}
+
+/* TEAM SAGE TYPOGRAPHY */
 :root {
   --sage-heading-font: "Bubblegum Sans", "Trebuchet MS", sans-serif;
   --sage-body-font: "Chewy", "Trebuchet MS", sans-serif;
 }
-
-/* Main headings and section titles */
-h1,
-h2,
-h3,
-h4,
-.page h1,
-.page h2,
-.page h3,
-.page-title,
-.page-heading,
-.section-title,
-.section-heading,
-.card-title,
-.panel-title,
-.hero h1,
-.hero h2 {
+h1, h2, h3, h4, .page-title, .page-heading, .section-title, .section-heading,
+.card-title, .panel-title, .hero h1, .hero h2 {
   font-family: var(--sage-heading-font) !important;
 }
-
-/* Paragraphs, descriptions, menus and everyday interface text */
-p,
-label,
-small,
-li,
-.description,
-.subtitle,
-.caption,
-.nav-links,
-.nav-links a,
-.dropdown,
-.dropdown-content,
-.dropdown-menu,
-.topbar a,
-button,
-input,
-textarea,
-select,
-.menu,
-.menu-item,
-.tab,
-.tabs,
-.breadcrumb,
-.tooltip,
-.helper-text,
-.form-label,
-.card-description {
+p, label, small, li, .description, .subtitle, .caption, button, input, textarea,
+select, .menu, .menu-item, .tab, .tabs, .breadcrumb, .tooltip, .helper-text,
+.form-label, .card-description {
   font-family: var(--sage-body-font) !important;
-}
-
-/* Preserve the distinctive Team SAGE wordmark treatment. */
-.logo-main,
-.logo-sub {
-  font-family: "Road Rage", sans-serif !important;
 }

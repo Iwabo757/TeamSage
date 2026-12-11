@@ -118,6 +118,39 @@ export default function Home() {
     );
 
   /* =========================================
+     CURRENT POKEMMO ROAMING LEGENDARIES
+  ========================================= */
+
+  const legendaryRotation = [
+    { kanto: { name: "Zapdos", id: 145 }, johto: { name: "Entei", id: 244 } },
+    { kanto: { name: "Moltres", id: 146 }, johto: { name: "Suicune", id: 245 } },
+    { kanto: { name: "Articuno", id: 144 }, johto: { name: "Raikou", id: 243 } },
+  ];
+
+  const getLegendaryGif = (id: number): string =>
+    `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`;
+
+  const [rotationDate, setRotationDate] = useState(() => new Date());
+
+  useEffect(() => {
+    // Refresh the month check periodically so an open homepage updates
+    // when the calendar month changes, without requiring a page reload.
+    const timer = window.setInterval(() => {
+      setRotationDate(new Date());
+    }, 60 * 60 * 1000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentLegendaries =
+    legendaryRotation[rotationDate.getMonth() % 3];
+
+  const currentRotationMonth = rotationDate.toLocaleString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+
+  /* =========================================
      SEASON CONTROL
   ========================================= */
 
@@ -425,6 +458,126 @@ export default function Home() {
     }}
   />
 </div>
+
+      {/* =====================================
+          CURRENT ROAMING LEGENDARIES
+      ====================================== */}
+
+      <section className="current-legendaries" aria-label="Current PokeMMO roaming legendaries">
+        <div className="current-legendaries-heading">
+          <p className="current-legendaries-eyebrow">PokeMMO Monthly Rotation</p>
+          <h2>Current Roaming Legendaries</h2>
+          <span>{currentRotationMonth}</span>
+        </div>
+
+        <div className="current-legendaries-grid">
+          <article className="current-legendary-card">
+            <div className="current-legendary-region">Kanto · Legendary Bird</div>
+            <img
+              src={getLegendaryGif(currentLegendaries.kanto.id)}
+              alt={currentLegendaries.kanto.name}
+              loading="lazy"
+            />
+            <h3>{currentLegendaries.kanto.name}</h3>
+            <p>Roaming in Kanto</p>
+          </article>
+
+          <article className="current-legendary-card">
+            <div className="current-legendary-region">Johto · Legendary Beast</div>
+            <img
+              src={getLegendaryGif(currentLegendaries.johto.id)}
+              alt={currentLegendaries.johto.name}
+              loading="lazy"
+            />
+            <h3>{currentLegendaries.johto.name}</h3>
+            <p>Roaming in Johto</p>
+          </article>
+        </div>
+
+        <style>{`
+          .current-legendaries {
+            width: min(100% - 32px, 1100px);
+            margin: 24px auto;
+            padding: 22px;
+            border: 1px solid rgba(116, 210, 125, 0.34);
+            border-radius: 18px;
+            background:
+              radial-gradient(ellipse at 50% 0%, rgba(57, 139, 66, 0.18), transparent 68%),
+              linear-gradient(135deg, rgba(3, 31, 20, 0.95), rgba(5, 49, 30, 0.88));
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2), inset 0 0 24px rgba(77, 190, 91, 0.05);
+          }
+          .current-legendaries-heading {
+            text-align: center;
+            margin-bottom: 18px;
+          }
+          .current-legendaries-eyebrow {
+            margin: 0 0 5px;
+            color: #a9e9a9;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+          }
+          .current-legendaries-heading h2 {
+            margin: 0;
+            color: #efffeb;
+            font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+            font-weight: 900;
+          }
+          .current-legendaries-heading > span {
+            display: inline-block;
+            margin-top: 5px;
+            color: rgba(225, 245, 224, 0.7);
+            font-size: 0.86rem;
+          }
+          .current-legendaries-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+          }
+          .current-legendary-card {
+            min-width: 0;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(116, 210, 125, 0.22);
+            border-radius: 14px;
+            background: rgba(1, 20, 13, 0.48);
+          }
+          .current-legendary-region {
+            color: #b9e9b5;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+          }
+          .current-legendary-card img {
+            display: block;
+            width: clamp(105px, 15vw, 155px);
+            height: clamp(105px, 15vw, 155px);
+            object-fit: contain;
+            image-rendering: pixelated;
+            margin: 5px auto 0;
+            filter: drop-shadow(0 0 12px rgba(126, 255, 143, 0.22));
+          }
+          .current-legendary-card h3 {
+            margin: 2px 0 3px;
+            color: #f1ffe9;
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            font-weight: 900;
+          }
+          .current-legendary-card p {
+            margin: 0;
+            color: rgba(225, 245, 224, 0.72);
+            font-size: 0.85rem;
+          }
+          @media (max-width: 520px) {
+            .current-legendaries { padding: 16px 12px; }
+            .current-legendaries-grid { gap: 10px; }
+            .current-legendary-card { padding: 12px 7px; }
+            .current-legendary-region { font-size: 0.64rem; letter-spacing: 0.05em; }
+          }
+        `}</style>
+      </section>
 
       {/* =====================================
           HOME TICKER

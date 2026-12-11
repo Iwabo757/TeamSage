@@ -118,6 +118,10 @@ export default function AdminRecruitment() {
   const [content, setContent] =
     useState(DEFAULT_CONTENT);
 
+  // Keep live editor HTML outside React state so typing does not
+  // re-render the contentEditable element and reset the caret.
+  const contentRef = useRef<string>(DEFAULT_CONTENT);
+
   const [bannerUrl, setBannerUrl] =
     useState("");
 
@@ -250,11 +254,13 @@ export default function AdminRecruitment() {
      * Otherwise load the published content.
      */
 
-    setContent(
+    const loadedContent =
       page.draft_content ||
-        page.content ||
-        DEFAULT_CONTENT
-    );
+      page.content ||
+      DEFAULT_CONTENT;
+
+    setContent(loadedContent);
+    contentRef.current = loadedContent;
 
     setBannerUrl(
       page.banner_url ||
@@ -273,9 +279,8 @@ export default function AdminRecruitment() {
     setTimeout(() => {
       if (editorRef.current) {
         editorRef.current.innerHTML =
-          page.draft_content ||
-          page.content ||
-          DEFAULT_CONTENT;
+          loadedContent;
+        contentRef.current = loadedContent;
       }
     }, 0);
   }
@@ -291,9 +296,10 @@ export default function AdminRecruitment() {
       return;
     }
 
-    setContent(
-      editorRef.current.innerHTML
-    );
+    // Updating a ref does not cause a React render, so the caret
+    // stays exactly where the user is typing.
+    contentRef.current =
+      editorRef.current.innerHTML;
   }
 
   /*
@@ -581,8 +587,8 @@ export default function AdminRecruitment() {
     }
 
     const editorContent =
-      editorRef.current
-        ?.innerHTML ||
+      editorRef.current?.innerHTML ??
+      contentRef.current ??
       content;
 
     const { error } =
@@ -634,9 +640,8 @@ export default function AdminRecruitment() {
       return;
     }
 
-    setContent(
-      editorContent
-    );
+    contentRef.current = editorContent;
+    setContent(editorContent);
 
     setStatus(
       "Draft saved successfully."
@@ -686,8 +691,8 @@ export default function AdminRecruitment() {
     }
 
     const editorContent =
-      editorRef.current
-        ?.innerHTML ||
+      editorRef.current?.innerHTML ??
+      contentRef.current ??
       content;
 
     const finalTitle =
@@ -750,9 +755,8 @@ export default function AdminRecruitment() {
       return;
     }
 
-    setContent(
-      editorContent
-    );
+    contentRef.current = editorContent;
+    setContent(editorContent);
 
     setTitle(
       finalTitle

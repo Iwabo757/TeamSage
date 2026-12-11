@@ -537,7 +537,7 @@ export default function Home() {
           }
           .current-legendary-card {
             min-width: 0;
-            padding: 16px;
+            padding: 12px 16px;
             text-align: center;
             border: 1px solid rgba(116, 210, 125, 0.22);
             border-radius: 14px;
@@ -552,8 +552,8 @@ export default function Home() {
           }
           .current-legendary-card img {
             display: block;
-            width: clamp(105px, 15vw, 155px);
-            height: clamp(105px, 15vw, 155px);
+            width: clamp(76px, 8vw, 96px);
+            height: clamp(76px, 8vw, 96px);
             object-fit: contain;
             image-rendering: pixelated;
             margin: 5px auto 0;
@@ -573,7 +573,11 @@ export default function Home() {
           @media (max-width: 520px) {
             .current-legendaries { padding: 16px 12px; }
             .current-legendaries-grid { gap: 10px; }
-            .current-legendary-card { padding: 12px 7px; }
+            .current-legendary-card { padding: 10px 7px; }
+            .current-legendary-card img {
+              width: 72px;
+              height: 72px;
+            }
             .current-legendary-region { font-size: 0.64rem; letter-spacing: 0.05em; }
           }
         `}</style>

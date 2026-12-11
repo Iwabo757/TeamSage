@@ -7684,13 +7684,13 @@ select, .menu, .menu-item, .tab, .tabs, .breadcrumb, .tooltip, .helper-text,
   text-transform: none !important;
 }
 
-/* Secondary/sub-navigation retains the branded font */
+/* Secondary/sub-navigation uses Chewy */
 .sub-nav,
 .sub-nav a,
 .sub-nav-link,
 .secondary-nav,
 .secondary-nav a {
-  font-family: "Road Rage", sans-serif !important;
+  font-family: "Chewy", sans-serif !important;
   text-transform: none !important;
 }
 

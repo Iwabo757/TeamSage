@@ -7528,3 +7528,61 @@ textarea:focus {
   -webkit-backdrop-filter: none !important;
   box-shadow: 0 0 12px rgba(65, 190, 85, 0.08) !important;
 }
+
+
+
+/* =========================================================
+   FIX: HOME TRANSPARENCY (exact JSX classes)
+   HomeTicker renders each item as: class="card home-ticker-card".
+   This override intentionally targets those exact elements and
+   beats the global .card { ... !important } rule.
+========================================================= */
+
+html body .home-page .welcome-card,
+html body .home-page .welcome-card::before,
+html body .home-page .welcome-card::after,
+html body .home-page .home-ticker-card,
+html body .home-page .home-ticker-card.card,
+html body .home-page .home-ticker-card::before,
+html body .home-page .home-ticker-card::after,
+html body .home-page .home-ticker,
+html body .home-page .home-ticker::before,
+html body .home-page .home-ticker::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Retain only a fine green outline around the visible panels. */
+html body .home-page .welcome-card,
+html body .home-page .home-ticker-card,
+html body .home-page .home-ticker-card.card {
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+}
+
+/* No hover state may restore a tinted or blurred surface. */
+html body .home-page .welcome-card:hover,
+html body .home-page .home-ticker-card:hover,
+html body .home-page .home-ticker-card.card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  box-shadow: 0 0 10px rgba(65, 190, 85, 0.06) !important;
+}
+
+/* Ensure the scrolling track itself never paints a surface. */
+html body .home-page .home-ticker > div,
+html body .home-page .home-ticker > div > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+}

@@ -640,7 +640,7 @@ export default function App() {
                 >
 
                   <img
-                    src={profile.avatar_url}
+                    src={profile.avatar_url ?? ""}
                     alt={
                       profile.nickname ||
                       profile.username

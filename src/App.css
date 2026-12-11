@@ -7653,3 +7653,52 @@ select, .menu, .menu-item, .tab, .tabs, .breadcrumb, .tooltip, .helper-text,
 .form-label, .card-description {
   font-family: var(--sage-body-font) !important;
 }
+
+
+/* =========================================================
+   TEAM SAGE HEADER TYPOGRAPHY
+   Top navigation: Bubblegum Sans, displayed in ALL CAPS
+   Team SAGE logo: Bubblegum Sans
+   Sub-navigation: original branded display font
+========================================================= */
+
+/* Primary/top navigation */
+.topbar,
+.topbar a,
+.topbar .nav-links,
+.topbar .nav-links a,
+.topbar .username,
+.topbar .login-btn,
+.main-nav,
+.main-nav a {
+  font-family: "Bubblegum Sans", sans-serif !important;
+  text-transform: uppercase !important;
+}
+
+/* Team SAGE logo text */
+.topbar .logo-main,
+.topbar .logo-sub,
+.logo-main,
+.logo-sub {
+  font-family: "Bubblegum Sans", sans-serif !important;
+  text-transform: none !important;
+}
+
+/* Secondary/sub-navigation retains the branded font */
+.sub-nav,
+.sub-nav a,
+.sub-nav-link,
+.secondary-nav,
+.secondary-nav a {
+  font-family: "Road Rage", sans-serif !important;
+  text-transform: none !important;
+}
+
+/* Keep header form controls readable */
+.topbar select,
+.topbar input,
+.main-nav select,
+.sub-nav select {
+  font-family: Inter, Arial, sans-serif !important;
+  text-transform: none !important;
+}

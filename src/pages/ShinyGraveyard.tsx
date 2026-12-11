@@ -21,6 +21,7 @@ export default function ShinyGraveyard() {
   const [expandedStories, setExpandedStories] = useState<Set<string>>(() => new Set());
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [musicFileError, setMusicFileError] = useState(false);
   const [musicVolume, setMusicVolume] = useState(0.2);
   const [musicMuted, setMusicMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -33,7 +34,7 @@ export default function ShinyGraveyard() {
     // Attempt background music on entry; browsers may require a user click first.
     const audio = audioRef.current;
     if (audio) {
-      audio.volume = musicVolume * 0.2;
+      audio.volume = musicVolume;
       const playAttempt = audio.play();
       if (playAttempt) {
         playAttempt.then(() => {
@@ -57,7 +58,7 @@ export default function ShinyGraveyard() {
 
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.volume = musicVolume * 0.2;
+      audioRef.current.volume = musicVolume;
       audioRef.current.muted = musicMuted;
     }
   }, [musicVolume, musicMuted]);
@@ -104,8 +105,17 @@ export default function ShinyGraveyard() {
         src="/audio/in-the-arms-of-fate.mp3"
         loop
         preload="auto"
-        onPlay={() => setMusicPlaying(true)}
+        onPlay={() => {
+          setMusicPlaying(true);
+          setMusicFileError(false);
+          setAutoplayBlocked(false);
+        }}
         onPause={() => setMusicPlaying(false)}
+        onError={() => {
+          setMusicPlaying(false);
+          setMusicFileError(true);
+          console.error("Shiny Graveyard audio could not be loaded. Check public/audio/in-the-arms-of-fate.mp3");
+        }}
       />
       <div className="graveyard-music-control-wrap">
         <div className="graveyard-music-controls">
@@ -140,9 +150,15 @@ export default function ShinyGraveyard() {
           />
           <span className="graveyard-volume-value">{Math.round(musicVolume * 100)}%</span>
         </label>
-        {autoplayBlocked && !musicPlaying && (
-          <span className="graveyard-music-hint">Your browser blocked autoplay. Press play to start the music.</span>
-        )}
+        {musicFileError ? (
+          <span className="graveyard-music-hint">
+            Music file not found. Check that it exists at public/audio/in-the-arms-of-fate.mp3.
+          </span>
+        ) : autoplayBlocked && !musicPlaying ? (
+          <span className="graveyard-music-hint">
+            Your browser blocked autoplay. Press play to start the music.
+          </span>
+        ) : null}
       </div>
       {fogVisible && (
         <div className="graveyard-fog" aria-hidden="true">

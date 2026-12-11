@@ -714,3 +714,41 @@ body.shiny-graveyard-theme .page-title {
   .graveyard-music-controls, .graveyard-volume-control { justify-content: center; }
   .graveyard-volume-control input[type="range"] { width: min(150px, 42vw); }
 }
+
+
+/* Ensure the graveyard keeps its own memorial background even when the
+   application's global page background is applied to #root or a parent. */
+body.shiny-graveyard-theme {
+  background:
+    linear-gradient(180deg, rgba(5, 4, 10, 0.30), rgba(5, 4, 10, 0.72) 58%, #08070d),
+    url("/images/shiny-graveyard.jpg") center center / cover fixed no-repeat,
+    #08070d !important;
+  background-color: #08070d !important;
+}
+
+body.shiny-graveyard-theme .graveyard-page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 54px);
+  background: transparent !important;
+}
+
+body.shiny-graveyard-theme .graveyard-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 4, 10, 0.30), rgba(5, 4, 10, 0.72) 58%, #08070d),
+    url("/images/shiny-graveyard.jpg") center center / cover no-repeat;
+}
+
+@media (max-width: 700px) {
+  body.shiny-graveyard-theme {
+    background-attachment: scroll;
+  }
+  body.shiny-graveyard-theme .graveyard-page::before {
+    background-attachment: scroll;
+  }
+}

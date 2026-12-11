@@ -305,18 +305,6 @@ export default function App() {
       ];
     }
 
-    /* AWARDS */
-
-    if (path.startsWith("/awards")) {
-      return [
-        {
-          label: "Team SAGE Awards",
-          path: "/awards",
-          end: true,
-        },
-      ];
-    }
-
     /* EVENTS */
 
     if (
@@ -535,10 +523,6 @@ export default function App() {
                     Events
                   </Link>
 
-                  <Link to="/awards">
-                    Team SAGE Awards
-                  </Link>
-
                   <Link to="/bounties">
                     Bounties
                   </Link>
@@ -646,10 +630,6 @@ export default function App() {
 
             <NavLink to="/events">
               Events
-            </NavLink>
-
-            <NavLink to="/awards">
-              Awards
             </NavLink>
 
             <NavLink to="/board">

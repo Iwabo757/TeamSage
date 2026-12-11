@@ -321,10 +321,48 @@ export default function AdminRecruitment() {
       editor &&
       selection &&
       selection.rangeCount > 0 &&
+      selection.anchorNode &&
       editor.contains(selection.anchorNode)
     ) {
       selectionRangeRef.current =
         selection.getRangeAt(0).cloneRange();
+    }
+  }
+
+  function restoreEditorSelection() {
+    const editor = editorRef.current;
+    const selection = window.getSelection();
+    if (!editor || !selection) return null;
+
+    // Prefer the cloned range captured before the toolbar received focus.
+    // The browser may collapse its live selection when a native select opens.
+    let range = selectionRangeRef.current;
+
+    if (
+      !range &&
+      selection.rangeCount > 0 &&
+      selection.anchorNode &&
+      editor.contains(selection.anchorNode)
+    ) {
+      range = selection.getRangeAt(0).cloneRange();
+    }
+
+    if (!range) return null;
+
+    try {
+      if (
+        !editor.contains(range.startContainer) ||
+        !editor.contains(range.endContainer)
+      ) {
+        return null;
+      }
+
+      selection.removeAllRanges();
+      selection.addRange(range);
+      selectionRangeRef.current = range.cloneRange();
+      return range;
+    } catch {
+      return null;
     }
   }
 
@@ -333,13 +371,12 @@ export default function AdminRecruitment() {
     if (!editor) return;
 
     editor.focus();
+    const range = restoreEditorSelection();
 
-    const selection = window.getSelection();
-    const savedRange = selectionRangeRef.current;
-
-    if (selection && savedRange) {
-      selection.removeAllRanges();
-      selection.addRange(savedRange);
+    if (!range) {
+      setStatus("Highlight text in the editor first, then choose a font.");
+      setStatusType("error");
+      return;
     }
 
     document.execCommand("styleWithCSS", false, "true");
@@ -352,44 +389,119 @@ export default function AdminRecruitment() {
 
   function applyFontSize(size: string) {
     const editor = editorRef.current;
-    const selection = window.getSelection();
-    const savedRange = selectionRangeRef.current;
+    if (!editor) return;
 
-    if (!editor || !selection || !savedRange) {
-      setStatus("Click in the editor and highlight text before choosing a font size.");
+    editor.focus();
+    const range = restoreEditorSelection();
+
+    if (!range) {
+      setStatus("Highlight text in the editor first, then choose a font size.");
       setStatusType("error");
       return;
     }
 
-    editor.focus();
-    selection.removeAllRanges();
-    selection.addRange(savedRange);
+    if (range.collapsed) {
+      setStatus("Highlight the text you want to resize, then choose a font size.");
+      setStatusType("error");
+      return;
+    }
 
-    const range = selection.getRangeAt(0);
-    const sizeSpan = document.createElement("span");
-    sizeSpan.style.fontSize = `${size}px`;
+    // The browser's native fontSize command reliably applies to selections
+    // inside contentEditable. Convert its temporary <font> markup to clean spans.
+    document.execCommand("styleWithCSS", false, "false");
+    document.execCommand("fontSize", false, "7");
+
+    editor.querySelectorAll('font[size="7"]').forEach((fontNode) => {
+      const span = document.createElement("span");
+      span.style.fontSize = `${size}px`;
+
+      while (fontNode.firstChild) {
+        span.appendChild(fontNode.firstChild);
+      }
+
+      fontNode.parentNode?.replaceChild(span, fontNode);
+    });
+
+    selectionRangeRef.current = null;
+    syncEditor();
+    editor.focus();
+  }
+
+  function applyLineSpacing(lineHeight: string) {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    editor.focus();
+    const range = restoreEditorSelection();
+
+    if (!range) {
+      setStatus("Place your cursor in a paragraph or highlight text to change its line spacing.");
+      setStatusType("error");
+      return;
+    }
+
+    const blockSelector =
+      "p, div, h1, h2, h3, h4, h5, h6, li, blockquote, pre";
+
+    const selectedBlocks = new Set<HTMLElement>();
 
     if (range.collapsed) {
-      // Apply the chosen size to text typed from the current caret onward.
-      sizeSpan.appendChild(document.createTextNode("\u200B"));
-      range.insertNode(sizeSpan);
+      let node: Node | null = range.startContainer;
+      if (node.nodeType === Node.TEXT_NODE) {
+        node = node.parentElement;
+      }
 
-      const caret = document.createRange();
-      caret.setStart(sizeSpan.firstChild!, 1);
-      caret.collapse(true);
-      selection.removeAllRanges();
-      selection.addRange(caret);
+      while (node && node !== editor) {
+        if (
+          node instanceof HTMLElement &&
+          node.matches(blockSelector)
+        ) {
+          selectedBlocks.add(node);
+          break;
+        }
+        node = node.parentNode;
+      }
+
+      // Plain text directly inside the editor: make it a paragraph first.
+      if (selectedBlocks.size === 0) {
+        const paragraph = document.createElement("p");
+        paragraph.appendChild(document.createElement("br"));
+        editor.appendChild(paragraph);
+        selectedBlocks.add(paragraph);
+      }
     } else {
-      // Wrap the highlighted content while preserving its existing formatting.
-      sizeSpan.appendChild(range.extractContents());
-      range.insertNode(sizeSpan);
+      editor.querySelectorAll<HTMLElement>(blockSelector).forEach((block) => {
+        try {
+          if (range.intersectsNode(block)) {
+            selectedBlocks.add(block);
+          }
+        } catch {
+          // Ignore nodes that are no longer part of the live editor.
+        }
+      });
 
-      const caret = document.createRange();
-      caret.selectNodeContents(sizeSpan);
-      caret.collapse(false);
-      selection.removeAllRanges();
-      selection.addRange(caret);
+      if (selectedBlocks.size === 0) {
+        let node: Node | null = range.commonAncestorContainer;
+        if (node.nodeType === Node.TEXT_NODE) {
+          node = node.parentElement;
+        }
+
+        while (node && node !== editor) {
+          if (
+            node instanceof HTMLElement &&
+            node.matches(blockSelector)
+          ) {
+            selectedBlocks.add(node);
+            break;
+          }
+          node = node.parentNode;
+        }
+      }
     }
+
+    selectedBlocks.forEach((block) => {
+      block.style.lineHeight = lineHeight;
+    });
 
     selectionRangeRef.current = null;
     syncEditor();
@@ -1068,7 +1180,10 @@ export default function AdminRecruitment() {
 
             <div
               className="recruitment-content"
-              style={{ fontFamily: '"Chewy", sans-serif' }}
+              style={{
+                fontFamily: '"Chewy", sans-serif',
+                lineHeight: 1.7,
+              }}
               dangerouslySetInnerHTML={{
                 __html:
                   content ||
@@ -1450,6 +1565,38 @@ export default function AdminRecruitment() {
                 <option value="36" style={{ color: "#111" }}>36 px</option>
                 <option value="42" style={{ color: "#111" }}>42 px</option>
                 <option value="48" style={{ color: "#111" }}>48 px</option>
+              </select>
+
+              <select
+                aria-label="Adjust paragraph line spacing"
+                defaultValue=""
+                onMouseDown={rememberEditorSelection}
+                onFocus={rememberEditorSelection}
+                onChange={(event) => {
+                  if (event.target.value) {
+                    applyLineSpacing(event.target.value);
+                    event.target.value = "";
+                  }
+                }}
+                style={{
+                  minWidth: "132px",
+                  height: "34px",
+                  padding: "0 9px",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(255,255,255,.15)",
+                  background: "rgba(0,0,0,.35)",
+                  color: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                <option value="" style={{ color: "#111" }}>Line spacing...</option>
+                <option value="1" style={{ color: "#111" }}>Single (1.0)</option>
+                <option value="1.15" style={{ color: "#111" }}>Compact (1.15)</option>
+                <option value="1.3" style={{ color: "#111" }}>1.3</option>
+                <option value="1.5" style={{ color: "#111" }}>1.5</option>
+                <option value="1.7" style={{ color: "#111" }}>1.7</option>
+                <option value="2" style={{ color: "#111" }}>Double (2.0)</option>
+                <option value="2.5" style={{ color: "#111" }}>2.5</option>
               </select>
 
               <ToolbarButton

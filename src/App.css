@@ -7456,44 +7456,75 @@ textarea:focus {
 
 
 /* =========================================================
-   TEAM SAGE HOMEPAGE: EXTRA-TRANSPARENT GLASS CARDS
-   Keep this block at the VERY END of App.css.
+   TEAM SAGE HOMEPAGE: TRUE TRANSPARENT PANELS
+   No tinted fill and no backdrop blur. The forest image should
+   remain sharp and visible directly behind these elements.
+   Keep this block at the very end of App.css.
 ========================================================= */
 
-/* Welcome message panel */
 .home-page .welcome-card,
 .home-page .welcome-card.card,
+.home-page .card.welcome-card,
 .welcome-card.home-welcome-card {
-  background: rgba(3, 22, 14, 0.08) !important;
-  background-color: rgba(3, 22, 14, 0.08) !important;
-  border: 1px solid rgba(120, 210, 130, 0.20) !important;
-  box-shadow: 0 0 12px rgba(20, 100, 45, 0.045) !important;
-  backdrop-filter: blur(2px) !important;
-  -webkit-backdrop-filter: blur(2px) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
+  box-shadow: none !important;
 }
 
-/* Scrolling shiny-history cards */
+/* Ticker shell stays clear. */
+.home-page .home-ticker,
+.home-page .home-ticker-track {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Cover the possible card classes used by the home ticker only. */
+.home-page .home-ticker > *,
+.home-page .home-ticker .card,
+.home-page .home-ticker .shiny-card,
+.home-page .home-ticker .ticker-card,
 .home-page .home-ticker .home-ticker-card,
-.home-page .home-ticker .card.home-ticker-card,
-.home-ticker .home-ticker-card,
-.home-ticker .card.home-ticker-card,
-.home-ticker-card {
-  background: rgba(3, 22, 14, 0.08) !important;
-  background-color: rgba(3, 22, 14, 0.08) !important;
-  border: 1px solid rgba(120, 210, 130, 0.20) !important;
-  box-shadow: 0 0 12px rgba(20, 100, 45, 0.045) !important;
-  backdrop-filter: blur(2px) !important;
-  -webkit-backdrop-filter: blur(2px) !important;
+.home-page .home-ticker .shiny-ticker-card,
+.home-page .ticker-card,
+.home-page .home-ticker-card,
+.home-page .shiny-ticker-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
-.home-page .home-ticker .card {
-  background-color: rgba(3, 22, 14, 0.08) !important;
+/* Keep a subtle green outline without filling the cards. */
+.home-page .home-ticker .card,
+.home-page .home-ticker .shiny-card,
+.home-page .home-ticker .ticker-card,
+.home-page .home-ticker .home-ticker-card,
+.home-page .home-ticker .shiny-ticker-card,
+.home-page .ticker-card,
+.home-page .home-ticker-card,
+.home-page .shiny-ticker-card {
+  border: 1px solid rgba(120, 210, 130, 0.22) !important;
 }
 
-/* Keep hover states transparent too. */
+/* Hover must not reintroduce a fill, blur, or dark shadow. */
+.home-page .welcome-card:hover,
+.home-page .home-ticker .card:hover,
+.home-page .home-ticker .shiny-card:hover,
+.home-page .home-ticker .ticker-card:hover,
 .home-page .home-ticker .home-ticker-card:hover,
-.home-page .home-ticker .card.home-ticker-card:hover {
-  background: rgba(3, 22, 14, 0.10) !important;
-  background-color: rgba(3, 22, 14, 0.10) !important;
-  box-shadow: 0 0 16px rgba(45, 150, 70, 0.10) !important;
+.home-page .home-ticker .shiny-ticker-card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 0 12px rgba(65, 190, 85, 0.08) !important;
 }

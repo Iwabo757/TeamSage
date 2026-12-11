@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 
-const AUTH_DOMAIN = "@login.sage.invalid";
+const AUTH_DOMAIN = "@sage-login.example.com";
 
 function authIdentifier(username: string) {
   return `${username.trim().toLowerCase()}${AUTH_DOMAIN}`;

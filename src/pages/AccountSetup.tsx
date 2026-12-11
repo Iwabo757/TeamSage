@@ -3,14 +3,11 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 
-const AUTH_DOMAIN = "@login.sage.invalid";
-
 export default function AccountSetup() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
-  const [currentEmail, setCurrentEmail] = useState<string | null>(null);
   const [username, setUsername] = useState("");
   const [pokemmoUsername, setPokemmoUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -48,7 +45,7 @@ export default function AccountSetup() {
         setError("This account is not approved for member access. Please contact SAGE staff.");
       } else {
         setUserId(user.id);
-        setCurrentEmail(user.email || null);
+        setUsername(profile.username || "");
         setPokemmoUsername(profile.pokemmo_username || "");
       }
       setLoading(false);
@@ -72,42 +69,28 @@ export default function AccountSetup() {
       setError("Enter a valid PokeMMO username (1 to 32 characters).");
       return;
     }
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    if (password.length < 8 || password.length > 72) {
+      setError("Password must be between 8 and 72 characters.");
       return;
     }
     if (password !== confirmPassword) {
       setError("Your passwords do not match.");
       return;
     }
-    if (currentEmail?.toLowerCase() === `${cleanUsername.toLowerCase()}${AUTH_DOMAIN}`) {
-      setError("This account already uses that username login. If you need to change your password, contact SAGE staff.");
-      return;
-    }
 
     setBusy(true);
     try {
-      // Update the existing profile row first. Its UUID remains unchanged, preserving all linked history.
-      const { error: profileError } = await supabase
-        .from("profiles")
-        .update({ username: cleanUsername, pokemmo_username: cleanPokeMMO })
-        .eq("id", userId);
-      if (profileError) throw profileError;
-
-      // Convert the same authenticated Discord user to the hidden username identifier + password.
-      // No new auth.users row is created, so profile and history foreign keys remain intact.
-      const { error: authError } = await supabase.auth.updateUser({
-        email: `${cleanUsername.toLowerCase()}${AUTH_DOMAIN}`,
-        password,
-        data: { username: cleanUsername, pokemmo_username: cleanPokeMMO },
+      const { data, error: functionError } = await supabase.functions.invoke("migrate-discord-account", {
+        body: { username: cleanUsername, pokemmoUsername: cleanPokeMMO, password },
       });
-      if (authError) throw authError;
+      if (functionError) throw functionError;
+      if (!data?.success) throw new Error(data?.error || "Account setup failed. Please contact SAGE staff.");
 
       await supabase.auth.signOut();
-      setMessage("Your SAGE login is set up. You can now sign in with your new username and password.");
       setPassword("");
       setConfirmPassword("");
-      setTimeout(() => navigate("/login"), 2200);
+      setMessage("Your SAGE login is ready. You can now sign in using your new username and password.");
+      window.setTimeout(() => navigate("/login"), 1800);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Account setup failed. Please try again or contact staff.");
     } finally {
@@ -127,8 +110,8 @@ export default function AccountSetup() {
         <form onSubmit={handleSubmit} style={{ display: "grid", gap: 14 }}>
           <label>New SAGE Username<input value={username} onChange={(e) => setUsername(e.target.value)} minLength={3} maxLength={32} required autoComplete="username" /></label>
           <label>PokeMMO Username<input value={pokemmoUsername} onChange={(e) => setPokemmoUsername(e.target.value)} maxLength={32} required /></label>
-          <label>New Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required autoComplete="new-password" /></label>
-          <label>Confirm Password<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} required autoComplete="new-password" /></label>
+          <label>New Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
+          <label>Confirm Password<input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} maxLength={72} required autoComplete="new-password" /></label>
           <button type="submit" disabled={busy}>{busy ? "Setting up account..." : "Save Username & Password"}</button>
         </form>
       )}

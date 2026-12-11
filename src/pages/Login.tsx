@@ -16,6 +16,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [pokemmoUsername, setPokemmoUsername] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -50,34 +51,28 @@ export default function Login() {
           setError("Enter a valid PokeMMO username (1 to 32 characters).");
           return;
         }
-
-        const { data, error: signUpError } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: { username: cleanUsername, pokemmo_username: cleanPokeMMO } },
-        });
-        if (signUpError) throw signUpError;
-
-        if (!data.user) throw new Error("Supabase did not return a new account.");
-        if (!data.session) {
-          setMessage("Your application was created, but the site did not receive a session. Please contact SAGE staff before trying again.");
+        if (!inviteCode.trim()) {
+          setError("Enter the current weekly SAGE invitation code.");
           return;
         }
 
-        const { data: profile, error: profileError } = await supabase
-          .from("profiles")
-          .select("account_status")
-          .eq("id", data.user.id)
-          .single();
-        if (profileError) throw profileError;
+        const { data: registration, error: registrationError } = await supabase.functions.invoke(
+          "sage-invitations",
+          { body: { action: "register", code: inviteCode.trim(), username: cleanUsername, pokemmoUsername: cleanPokeMMO, password } },
+        );
+        if (registrationError) {
+          let detail = registrationError.message;
+          try { const payload = await registrationError.context?.json(); if (payload?.error) detail = payload.error; } catch { /* keep SDK message */ }
+          throw new Error(detail);
+        }
+        if (registration?.error) throw new Error(registration.error);
+        if (!registration?.success) throw new Error("Registration could not be completed. Please try again.");
 
-        await supabase.auth.signOut();
         setMode("login");
         setPassword("");
         setConfirmPassword("");
-        setMessage(profile.account_status === "pending"
-          ? "Your application has been submitted. A SAGE staff member must approve your account before you can log in."
-          : "Your account was created. You can now log in.");
+        setInviteCode("");
+        setMessage(registration.message || "Your SAGE account has been created. You can now log in.");
         return;
       }
 
@@ -141,10 +136,11 @@ export default function Login() {
 
       <form onSubmit={handleSubmit} style={{ display: "grid", gap: 12 }}>
         <label>Username<input style={fieldStyle} autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3} maxLength={32} /></label>
+        {mode === "register" && <label>Weekly Invitation Code<input style={fieldStyle} value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} required autoComplete="off" /></label>}
         {mode === "register" && <label>PokeMMO Username<input style={fieldStyle} value={pokemmoUsername} onChange={(e) => setPokemmoUsername(e.target.value)} required maxLength={32} /></label>}
         <label>Password<input style={fieldStyle} type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} /></label>
         {mode === "register" && <label>Confirm Password<input style={fieldStyle} type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required minLength={8} /></label>}
-        <button type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "login" ? "Log In" : "Submit Application"}</button>
+        <button type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "login" ? "Log In" : "Create SAGE Account"}</button>
       </form>
 
       {error && <p role="alert" style={{ color: "#ef7777", marginTop: 16 }}>{error}</p>}

@@ -5,6 +5,7 @@ import "./App.css";
 import {
   Link,
   NavLink,
+  Navigate,
   Route,
   Routes,
   useLocation,
@@ -38,7 +39,7 @@ import Profile from "./pages/Profile";
 import AdminDashboard from "./pages/AdminDashboard";
 
 import ManageMembers from "./pages/ManageMembers";
-import AdminAccountApprovals from "./pages/AdminAccountApprovals";
+import WeeklyInviteCode from "./pages/WeeklyInviteCode";
 import EventDashboard from "./pages/EventDashboard";
 import Calendar from "./pages/Calendar";
 import SeasonControl from "./pages/SeasonControl";
@@ -982,8 +983,14 @@ export default function App() {
             />
 
             <Route
-              path="/admin/account-approvals"
-              element={<AdminAccountApprovals />}
+              path="/admin/weekly-invite"
+              element={
+                canManageSite(profile?.role) ? (
+                  <WeeklyInviteCode />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
             />
 
 

@@ -121,6 +121,7 @@ export default function AdminRecruitment() {
   // Keep live editor HTML outside React state so typing does not
   // re-render the contentEditable element and reset the caret.
   const contentRef = useRef<string>(DEFAULT_CONTENT);
+  const selectionRangeRef = useRef<Range | null>(null);
 
   const [bannerUrl, setBannerUrl] =
     useState("");
@@ -150,6 +151,16 @@ export default function AdminRecruitment() {
 
   useEffect(() => {
     loadProfile();
+
+    const fontLinkId = "sage-recruitment-google-fonts";
+    if (!document.getElementById(fontLinkId)) {
+      const fontLink = document.createElement("link");
+      fontLink.id = fontLinkId;
+      fontLink.rel = "stylesheet";
+      fontLink.href =
+        "https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Chewy&display=swap";
+      document.head.appendChild(fontLink);
+    }
   }, []);
 
   async function loadProfile() {
@@ -300,6 +311,43 @@ export default function AdminRecruitment() {
     // stays exactly where the user is typing.
     contentRef.current =
       editorRef.current.innerHTML;
+  }
+
+  function rememberEditorSelection() {
+    const editor = editorRef.current;
+    const selection = window.getSelection();
+
+    if (
+      editor &&
+      selection &&
+      selection.rangeCount > 0 &&
+      editor.contains(selection.anchorNode)
+    ) {
+      selectionRangeRef.current =
+        selection.getRangeAt(0).cloneRange();
+    }
+  }
+
+  function applyFont(fontFamily: string) {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    editor.focus();
+
+    const selection = window.getSelection();
+    const savedRange = selectionRangeRef.current;
+
+    if (selection && savedRange) {
+      selection.removeAllRanges();
+      selection.addRange(savedRange);
+    }
+
+    document.execCommand("styleWithCSS", false, "true");
+    document.execCommand("fontName", false, fontFamily);
+
+    selectionRangeRef.current = null;
+    syncEditor();
+    editor.focus();
   }
 
   /*
@@ -557,227 +605,128 @@ export default function AdminRecruitment() {
    */
 
   async function saveDraft() {
-    if (
-      !canManageSite(
-        profile?.role
-      )
-    ) {
+    if (!canManageSite(profile?.role)) {
+      setStatus("You do not have permission to save this page.");
+      setStatusType("error");
       return;
     }
 
     syncEditor();
-
-    setSaving(true);
-    setStatus("");
-    setStatusType("");
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      setStatus(
-        "You must be logged in."
-      );
-
-      setStatusType("error");
-      setSaving(false);
-
-      return;
-    }
-
     const editorContent =
       editorRef.current?.innerHTML ??
       contentRef.current ??
       content;
 
-    const { error } =
-      await supabase
+    setSaving(true);
+    setStatus("");
+    setStatusType("");
+
+    try {
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+
+      if (authError) throw authError;
+      if (!user) throw new Error("You must be logged in.");
+
+      const { data: updatedRow, error } = await supabase
         .from("recruitment_page")
         .update({
-          title:
-            title.trim() ||
-            "Join Team SAGE",
-
-          draft_content:
-            editorContent,
-
-          banner_url:
-            bannerUrl.trim() ||
-            null,
-
-          discord_url:
-            discordUrl.trim() ||
-            null,
-
-          updated_at:
-            new Date().toISOString(),
-
-          updated_by:
-            user.id,
+          title: title.trim() || "Join Team SAGE",
+          draft_content: editorContent,
+          banner_url: bannerUrl.trim() || null,
+          discord_url: discordUrl.trim() || null,
+          updated_at: new Date().toISOString(),
+          updated_by: user.id,
         })
-        .eq(
-          "id",
-          PAGE_ID
+        .eq("id", PAGE_ID)
+        .select("id")
+        .maybeSingle();
+
+      if (error) throw error;
+      if (!updatedRow) {
+        throw new Error(
+          "Nothing was saved. The recruitment page row was not updated. Check that row id 1 exists and that your Supabase UPDATE policy allows your account to edit it."
         );
+      }
 
-    if (error) {
-      console.error(
-        "Save draft error:",
-        error
-      );
-
-      setStatus(
-        `Failed to save draft: ${error.message}`
-      );
-
-      setStatusType(
-        "error"
-      );
-
+      contentRef.current = editorContent;
+      setContent(editorContent);
+      setStatus("Draft saved successfully.");
+      setStatusType("success");
+    } catch (error: any) {
+      console.error("Save draft error:", error);
+      setStatus(error?.message || "Failed to save the recruitment draft.");
+      setStatusType("error");
+    } finally {
       setSaving(false);
-
-      return;
     }
-
-    contentRef.current = editorContent;
-    setContent(editorContent);
-
-    setStatus(
-      "Draft saved successfully."
-    );
-
-    setStatusType(
-      "success"
-    );
-
-    setSaving(false);
   }
 
-  /*
-   * ============================================================
-   * PUBLISH
-   * ============================================================
-   */
-
   async function publish() {
-    if (
-      !canManageSite(
-        profile?.role
-      )
-    ) {
+    if (!canManageSite(profile?.role)) {
+      setStatus("You do not have permission to publish this page.");
+      setStatusType("error");
       return;
     }
 
     syncEditor();
+    const editorContent =
+      editorRef.current?.innerHTML ??
+      contentRef.current ??
+      content;
+    const finalTitle = title.trim() || "Join Team SAGE";
 
     setSaving(true);
     setStatus("");
     setStatusType("");
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    try {
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
 
-    if (!user) {
-      setStatus(
-        "You must be logged in."
-      );
+      if (authError) throw authError;
+      if (!user) throw new Error("You must be logged in.");
 
-      setStatusType("error");
-      setSaving(false);
-
-      return;
-    }
-
-    const editorContent =
-      editorRef.current?.innerHTML ??
-      contentRef.current ??
-      content;
-
-    const finalTitle =
-      title.trim() ||
-      "Join Team SAGE";
-
-    const { error } =
-      await supabase
+      const { data: updatedRow, error } = await supabase
         .from("recruitment_page")
         .update({
-          title:
-            finalTitle,
-
-          content:
-            editorContent,
-
-          /*
-           * Keep the draft synchronized
-           * with the published version.
-           */
-
-          draft_content:
-            editorContent,
-
-          banner_url:
-            bannerUrl.trim() ||
-            null,
-
-          discord_url:
-            discordUrl.trim() ||
-            null,
-
-          updated_at:
-            new Date().toISOString(),
-
-          updated_by:
-            user.id,
+          title: finalTitle,
+          content: editorContent,
+          draft_content: editorContent,
+          banner_url: bannerUrl.trim() || null,
+          discord_url: discordUrl.trim() || null,
+          updated_at: new Date().toISOString(),
+          updated_by: user.id,
         })
-        .eq(
-          "id",
-          PAGE_ID
+        .eq("id", PAGE_ID)
+        .select("id")
+        .maybeSingle();
+
+      if (error) throw error;
+      if (!updatedRow) {
+        throw new Error(
+          "Nothing was published. The recruitment page row was not updated. Check that row id 1 exists and that your Supabase UPDATE policy allows your account to edit it."
         );
+      }
 
-    if (error) {
-      console.error(
-        "Publish error:",
-        error
-      );
+      contentRef.current = editorContent;
+      setContent(editorContent);
+      setTitle(finalTitle);
+      setStatus("Recruitment page published successfully.");
+      setStatusType("success");
 
-      setStatus(
-        `Failed to publish: ${error.message}`
-      );
-
-      setStatusType(
-        "error"
-      );
-
+      await loadRecruitment();
+    } catch (error: any) {
+      console.error("Publish error:", error);
+      setStatus(error?.message || "Failed to publish the recruitment page.");
+      setStatusType("error");
+    } finally {
       setSaving(false);
-
-      return;
     }
-
-    contentRef.current = editorContent;
-    setContent(editorContent);
-
-    setTitle(
-      finalTitle
-    );
-
-    setStatus(
-      "Recruitment page published successfully."
-    );
-
-    setStatusType(
-      "success"
-    );
-
-    setSaving(false);
-
-    /*
-     * Reload the database version to ensure
-     * everything displayed is current.
-     */
-
-    await loadRecruitment();
   }
 
   /*
@@ -1073,6 +1022,7 @@ export default function AdminRecruitment() {
 
             <div
               className="recruitment-content"
+              style={{ fontFamily: '"Chewy", sans-serif' }}
               dangerouslySetInnerHTML={{
                 __html:
                   content ||
@@ -1390,6 +1340,36 @@ export default function AdminRecruitment() {
                   "rgba(0,0,0,.2)",
               }}
             >
+              <select
+                aria-label="Apply font to selected text"
+                defaultValue=""
+                onMouseDown={rememberEditorSelection}
+                onFocus={rememberEditorSelection}
+                onChange={(event) => {
+                  if (event.target.value) {
+                    applyFont(event.target.value);
+                    event.target.value = "";
+                  }
+                }}
+                style={{
+                  minWidth: "155px",
+                  height: "34px",
+                  padding: "0 9px",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(255,255,255,.15)",
+                  background: "rgba(0,0,0,.35)",
+                  color: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                <option value="" style={{ color: "#111" }}>Choose font...</option>
+                <option value="Bubblegum Sans" style={{ color: "#111" }}>Bubblegum Sans</option>
+                <option value="Chewy" style={{ color: "#111" }}>Chewy</option>
+                <option value="Arial" style={{ color: "#111" }}>Arial</option>
+                <option value="Georgia" style={{ color: "#111" }}>Georgia</option>
+                <option value="Verdana" style={{ color: "#111" }}>Verdana</option>
+              </select>
+
               <ToolbarButton
                 label="B"
                 onClick={
@@ -1604,6 +1584,8 @@ export default function AdminRecruitment() {
                   1.7,
                 outline:
                   "none",
+                 fontFamily:
+                   '"Chewy", sans-serif',
               }}
             />
 

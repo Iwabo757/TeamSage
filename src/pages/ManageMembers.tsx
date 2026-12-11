@@ -112,7 +112,7 @@ async function updateNickname(
     if (normalizedJoinDate !== null) {
       // HTML date inputs provide YYYY-MM-DD. Reject malformed values
       // before sending them to the PostgreSQL date column.
-      const match = normalizedJoinDate.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+      const match = normalizedJoinDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
 
       if (!match) {
         alert("Please enter a valid join date.");
@@ -446,15 +446,18 @@ return (
 
           <input
             type="date"
-            value={
+            defaultValue={
               member.join_date || ""
             }
-            onChange={(e) =>
-              updateJoinDate(
-                member.id,
-                e.target.value
-              )
-            }
+            onBlur={(e) => {
+              const newDate = e.currentTarget.value;
+
+              // A partially entered date is reported as an empty value by
+              // the browser. Do not overwrite the saved date in that case.
+              if (newDate) {
+                updateJoinDate(member.id, newDate);
+              }
+            }}
           />
 
           <button

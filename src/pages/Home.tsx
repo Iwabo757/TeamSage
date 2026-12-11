@@ -460,6 +460,13 @@ export default function Home() {
 </div>
 
       {/* =====================================
+          HOME TICKER
+      ====================================== */}
+
+      <HomeTicker />
+
+
+      {/* =====================================
           CURRENT ROAMING LEGENDARIES
       ====================================== */}
 
@@ -502,8 +509,10 @@ export default function Home() {
             border: 1px solid rgba(116, 210, 125, 0.34);
             border-radius: 18px;
             background:
-              radial-gradient(ellipse at 50% 0%, rgba(57, 139, 66, 0.18), transparent 68%),
-              linear-gradient(135deg, rgba(3, 31, 20, 0.95), rgba(5, 49, 30, 0.88));
+              radial-gradient(ellipse at 50% 0%, rgba(57, 139, 66, 0.10), transparent 68%),
+              linear-gradient(135deg, rgba(3, 31, 20, 0.48), rgba(5, 49, 30, 0.38));
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2), inset 0 0 24px rgba(77, 190, 91, 0.05);
           }
           .current-legendaries-heading {
@@ -541,7 +550,9 @@ export default function Home() {
             text-align: center;
             border: 1px solid rgba(116, 210, 125, 0.22);
             border-radius: 14px;
-            background: rgba(1, 20, 13, 0.48);
+            background: rgba(1, 20, 13, 0.20);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
           }
           .current-legendary-region {
             color: #b9e9b5;
@@ -582,12 +593,6 @@ export default function Home() {
           }
         `}</style>
       </section>
-
-      {/* =====================================
-          HOME TICKER
-      ====================================== */}
-
-      <HomeTicker />
 
       {/* =====================================
           STATS

@@ -238,6 +238,10 @@ export default function App() {
           path: "/",
           end: true,
         },
+        {
+          label: "Recruitment",
+          path: "/recruitment",
+        },
       ];
     }
 

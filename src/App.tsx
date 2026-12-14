@@ -595,7 +595,7 @@ export default function App() {
             )}
 
 
-            {isApprovedMember ? (
+            {isApprovedMember && profile ? (
               <div className="user-menu">
 
                 <Link

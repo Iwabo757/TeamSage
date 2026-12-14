@@ -398,6 +398,11 @@ export default function App() {
   }
 
   const subNav = getSubNav();
+  const isApprovedMember = Boolean(
+    profile && profile.account_status === "approved"
+  );
+  const publicPaths = ["/", "/recruitment", "/login", "/account-setup"];
+  const isPublicPath = publicPaths.includes(location.pathname);
 
   return (
     <>
@@ -472,45 +477,20 @@ export default function App() {
                     Recruitment
                   </Link>
 
-                  <Link to="/shinydex">
-                    Team Shiny Dex
-                  </Link>
-
-                  <Link to="/submit-shiny">
-                    Submit Shiny
-                  </Link>
-
-                  <Link to="/shiny-graveyard">
-                    Shiny Graveyard
-                  </Link>
-
-                  <Link to="/showcase">
-                    Shiny Showcase
-                  </Link>
-
-                  <Link to="/events">
-                    Events
-                  </Link>
-
-                  <Link to="/bounties">
-                    Bounties
-                  </Link>
-
-                  <Link to="/events/shinywars">
-                    Shiny Wars
-                  </Link>
-
-                  <Link to="/board">
-                    Leaderboard
-                  </Link>
-
-                  <Link to="/members">
-                    Members
-                  </Link>
-
-                  <Link to="/tools">
-                    Tools
-                  </Link>
+                  {isApprovedMember && (
+                    <>
+                      <Link to="/shinydex">Team Shiny Dex</Link>
+                      <Link to="/submit-shiny">Submit Shiny</Link>
+                      <Link to="/shiny-graveyard">Shiny Graveyard</Link>
+                      <Link to="/showcase">Shiny Showcase</Link>
+                      <Link to="/events">Events</Link>
+                      <Link to="/bounties">Bounties</Link>
+                      <Link to="/events/shinywars">Shiny Wars</Link>
+                      <Link to="/board">Leaderboard</Link>
+                      <Link to="/members">Members</Link>
+                      <Link to="/tools">Tools</Link>
+                    </>
+                  )}
 
                 </div>
 
@@ -553,7 +533,7 @@ export default function App() {
                     Account
                   </div>
 
-                  {profile ? (
+                  {isApprovedMember ? (
                     <>
                       <Link to="/profile">
                         Profile
@@ -585,34 +565,17 @@ export default function App() {
           ================================================= */}
 
           <nav className="nav-links">
-
-            <NavLink
-              to="/"
-              end
-            >
-              Home
-            </NavLink>
-
-            <NavLink to="/shinydex">
-              Shiny
-            </NavLink>
-
-            <NavLink to="/events">
-              Events
-            </NavLink>
-
-            <NavLink to="/board">
-              Leaderboard
-            </NavLink>
-
-            <NavLink to="/tools">
-              Tools
-            </NavLink>
-
-            <NavLink to="/members">
-              Members
-            </NavLink>
-
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/recruitment">Recruitment</NavLink>
+            {isApprovedMember && (
+              <>
+                <NavLink to="/shinydex">Shiny</NavLink>
+                <NavLink to="/events">Events</NavLink>
+                <NavLink to="/board">Leaderboard</NavLink>
+                <NavLink to="/tools">Tools</NavLink>
+                <NavLink to="/members">Members</NavLink>
+              </>
+            )}
           </nav>
 
 
@@ -632,7 +595,7 @@ export default function App() {
             )}
 
 
-            {profile ? (
+            {isApprovedMember ? (
               <div className="user-menu">
 
                 <Link
@@ -672,12 +635,12 @@ export default function App() {
 
               </div>
             ) : (
-              <NavLink
-                to="/login"
-                className="login-btn"
-              >
-                Login
-              </NavLink>
+              <div className="user-menu">
+                <NavLink to="/login" className="login-btn">Login</NavLink>
+                {profile && (
+                  <button className="logout-link" onClick={handleLogout}>Logout</button>
+                )}
+              </div>
             )}
 
           </div>
@@ -691,7 +654,7 @@ export default function App() {
             CSS WILL HIDE THIS COMPLETELY ON MOBILE
         ===================================================== */}
 
-        {subNav.length > 0 && (
+        {subNav.length > 0 && (isApprovedMember || location.pathname === "/" || location.pathname === "/recruitment") && (
           <div className="sub-nav">
 
             <div className="sub-nav-links">
@@ -734,23 +697,8 @@ export default function App() {
             <section className="account-status-panel">
               <h2>Checking your SAGE account...</h2>
             </section>
-          ) : profile && profile.account_status !== "approved" ? (
-            <section className="account-status-panel">
-              {profile.account_status === "pending" ? (
-                <>
-                  <h2>Application Pending</h2>
-                  <p>Your SAGE account is waiting for staff approval.</p>
-                  <p>You will be able to access the member area once your application is approved.</p>
-                </>
-              ) : (
-                <>
-                  <h2>Application Not Approved</h2>
-                  <p>Your SAGE account application was not approved.</p>
-                  <p>Please contact a SAGE staff member if you have questions.</p>
-                </>
-              )}
-              <button onClick={handleLogout}>Log Out</button>
-            </section>
+          ) : (!isApprovedMember && !isPublicPath) ? (
+            <Navigate to="/login" replace state={{ from: location.pathname }} />
           ) : (
           <Routes>
 

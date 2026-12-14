@@ -473,10 +473,6 @@ export default function App() {
                     Home
                   </Link>
 
-                  <Link to="/recruitment">
-                    Recruitment
-                  </Link>
-
                   {isApprovedMember && (
                     <>
                       <Link to="/shinydex">Team Shiny Dex</Link>
@@ -566,7 +562,6 @@ export default function App() {
 
           <nav className="nav-links">
             <NavLink to="/" end>Home</NavLink>
-            <NavLink to="/recruitment">Recruitment</NavLink>
             {isApprovedMember && (
               <>
                 <NavLink to="/shinydex">Shiny</NavLink>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { getShinyBoardCatches } from "../lib/shinyboard";
 import {
   getAchievements,
   getBountyCount,
@@ -72,15 +73,19 @@ export default function Profile() {
 
     setProfile(data);
 
-    const { data: catches } = await supabase
-      .from("shiny_catches")
-      .select(
-        "pokemon_id, method, date_found, pokemon (id, name)"
-      )
-      .eq("profile_id", profileId)
-      .order("date_found", { ascending: false });
-
-    const shinyRows = catches || [];
+    const { data: pokemonCatalog } = await supabase.from("pokemon").select("id, name");
+    const pokemonMap = new Map((pokemonCatalog || []).map((p: any) => [Number(p.id), p.name]));
+    const boardRows = await getShinyBoardCatches();
+    const linkedUsername = String(data?.shinyboard_username || "").trim().toLowerCase();
+    const shinyRows = boardRows
+      .filter((row) => linkedUsername && row.username.trim().toLowerCase() === linkedUsername)
+      .map((row) => ({
+        pokemon_id: Number(row.pokemon_id),
+        method: "ShinyBoard",
+        date_found: row.date_found || null,
+        pokemon: { id: Number(row.pokemon_id), name: pokemonMap.get(Number(row.pokemon_id)) || row.pokemon },
+        screenshot_url: row.screenshot_url || null,
+      }));
     setShinies(shinyRows);
 
     const { data: tx } = await supabase
@@ -343,9 +348,9 @@ export default function Profile() {
 
             <p>
               Caught:{" "}
-              {new Date(
-                selectedPokemon.date_found
-              ).toLocaleDateString()}
+              {selectedPokemon.date_found
+                ? new Date(selectedPokemon.date_found).toLocaleDateString()
+                : "Date not provided by ShinyBoard"}
             </p>
 
             <p>

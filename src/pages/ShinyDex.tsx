@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { getShinyBoardCatches } from "../lib/shinyboard";
 import DexCard from "../components/DexCard";
 import PokemonInfoModal from "../components/PokemonInfoModal";
 
@@ -98,21 +99,14 @@ async function loadBounties() {
 
       if (pokemonError) throw pokemonError;
 
-      const {
-        data: catchData,
-        error: catchError,
-      } = await supabase
-        .from("shiny_catches")
-        .select("*");
-
-      if (catchError) throw catchError;
+      const catchData = await getShinyBoardCatches();
 
 const {
   data: profileData,
   error: profileError,
 } = await supabase
   .from("profiles")
-  .select("id, username, nickname");
+  .select("id, username, nickname, shinyboard_username");
 
 if (profileError) {
   throw profileError;
@@ -136,33 +130,18 @@ const screenshotMap: Record<
   string[]
 > = {};
 
-catchData?.forEach((entry: any) => {
-  const pokemonId =
-    Number(entry.pokemon_id);
-
-  const trainer =
-    profileMap[entry.profile_id];
-
-  if (!trainer) return;
-
-  if (!ownershipMap[pokemonId]) {
-    ownershipMap[pokemonId] = {};
-  }
-
-  ownershipMap[pokemonId][trainer] =
-    (ownershipMap[pokemonId][trainer] || 0)
-    + 1;
-
-  if (
-    entry.screenshot_url
-  ) {
-    if (!screenshotMap[pokemonId]) {
-      screenshotMap[pokemonId] = [];
-    }
-
-    screenshotMap[pokemonId].push(
-      entry.screenshot_url
-    );
+catchData.forEach((entry: any) => {
+  const linkedProfile = profileData?.find((profile: any) =>
+    String(profile.shinyboard_username || "").trim().toLowerCase() === entry.username.trim().toLowerCase()
+  );
+  if (!linkedProfile) return;
+  const pokemonId = Number(entry.pokemon_id);
+  const trainer = profileMap[linkedProfile.id];
+  if (!ownershipMap[pokemonId]) ownershipMap[pokemonId] = {};
+  ownershipMap[pokemonId][trainer] = (ownershipMap[pokemonId][trainer] || 0) + 1;
+  if (entry.screenshot_url) {
+    if (!screenshotMap[pokemonId]) screenshotMap[pokemonId] = [];
+    screenshotMap[pokemonId].push(entry.screenshot_url);
   }
 });
 

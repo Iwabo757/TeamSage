@@ -392,6 +392,12 @@ const regionStats =
 <div className="dex-header">
   <h1>📖 Team Shiny Dex</h1>
 
+  {loadError && (
+    <p role="alert" className="dex-load-error">
+      {loadError}
+    </p>
+  )}
+
 {bounties.length > 0 && (
   <div
     key={currentBounty}

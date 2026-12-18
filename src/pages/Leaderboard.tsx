@@ -4,7 +4,6 @@ import {
   useState,
 } from "react";
 import { supabase } from "../lib/supabase";
-import { getShinyBoardCatches } from "../lib/shinyboard";
 import PokemonInfoModal from "../components/PokemonInfoModal";
 
 type ShinyCatch = {
@@ -120,11 +119,40 @@ export default function Leaderboard() {
     setLoading(true);
 
     try {
-      const [profilesResponse, pokemonResponse] = await Promise.all([
-        supabase.from("profiles").select("id, nickname, username, avatar_url, shinyboard_username"),
-        supabase.from("pokemon").select("id, name"),
+      const [
+        profilesResponse,
+        pokemonResponse,
+        catchesResponse,
+      ] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select(
+            `
+              id,
+              nickname,
+              username,
+              avatar_url
+            `
+          ),
+
+        supabase
+          .from("pokemon")
+          .select(
+            "id, name"
+          ),
+
+        supabase
+          .from("shiny_catches")
+          .select(
+            `
+              id,
+              pokemon_id,
+              profile_id,
+              date_found,
+              screenshot_url
+            `
+          ),
       ]);
-      const catchesResponse = await getShinyBoardCatches();
 
       if (profilesResponse.error) {
         throw profilesResponse.error;
@@ -132,6 +160,10 @@ export default function Leaderboard() {
 
       if (pokemonResponse.error) {
         throw pokemonResponse.error;
+      }
+
+      if (catchesResponse.error) {
+        throw catchesResponse.error;
       }
 
       const profileMap: Record<
@@ -172,19 +204,39 @@ export default function Leaderboard() {
         }
       );
 
-      const formattedShinies: ShinyCatch[] = catchesResponse.map((shiny: any) => {
-        const profile = profilesResponse.data?.find((p: any) =>
-          String(p.shinyboard_username || "").trim().toLowerCase() === shiny.username.trim().toLowerCase()
-        );
-        return {
-          id: String(shiny.id),
-          pokemon_id: Number(shiny.pokemon_id),
-          pokemon_name: pokemonMap[Number(shiny.pokemon_id)] || shiny.pokemon || "Unknown",
-          owner: profile?.nickname || profile?.username || "Unknown",
-          date_found: shiny.date_found || null,
-          screenshot_url: shiny.screenshot_url || null,
-        };
-      }).filter((entry) => entry.owner !== "Unknown");
+      const formattedShinies:
+        ShinyCatch[] =
+        catchesResponse.data?.map(
+          (shiny) => {
+            const profile =
+              profileMap[
+                shiny.profile_id
+              ];
+
+            return {
+              id: shiny.id,
+              pokemon_id:
+                Number(
+                  shiny.pokemon_id
+                ),
+              pokemon_name:
+                pokemonMap[
+                  Number(
+                    shiny.pokemon_id
+                  )
+                ] || "Unknown",
+              owner:
+                profile?.name ||
+                "Unknown",
+              date_found:
+                shiny.date_found ||
+                null,
+              screenshot_url:
+                shiny.screenshot_url ||
+                null,
+            };
+          }
+        ) || [];
 
       /*
        * Keep every shiny loaded.

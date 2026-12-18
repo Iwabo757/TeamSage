@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
-import { getShinyBoardCatches } from "../lib/shinyboard";
 import PokemonInfoModal from "../components/PokemonInfoModal";
 
 type Shiny = {
@@ -41,14 +40,39 @@ export default function Showcase() {
     setLoading(true);
 
     try {
-      const [profilesResponse, pokemonResponse] = await Promise.all([
-        supabase.from("profiles").select("id, nickname, username, shinyboard_username"),
-        supabase.from("pokemon").select("id, name"),
+      const [
+        profilesResponse,
+        catchesResponse,
+        pokemonResponse,
+      ] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select(
+            "id, nickname, username"
+          ),
+
+        supabase
+          .from("shiny_catches")
+          .select(`
+            id,
+            pokemon_id,
+            profile_id,
+            screenshot_url
+          `),
+
+        supabase
+          .from("pokemon")
+          .select(
+            "id, name"
+          ),
       ]);
-      const catchesResponse = await getShinyBoardCatches();
 
       if (profilesResponse.error) {
         throw profilesResponse.error;
+      }
+
+      if (catchesResponse.error) {
+        throw catchesResponse.error;
       }
 
       if (pokemonResponse.error) {
@@ -89,20 +113,19 @@ export default function Showcase() {
         Shiny[]
       > = {};
 
-      catchesResponse.forEach(
-        (shiny: any) => {
-          const matchedProfile = profilesResponse.data?.find((p: any) =>
-            String(p.shinyboard_username || "").trim().toLowerCase() === shiny.username.trim().toLowerCase()
-          );
-          if (!matchedProfile) return;
-          const owner = profileMap[matchedProfile.id] || "Unknown";
+      catchesResponse.data?.forEach(
+        (shiny) => {
+          const owner =
+            profileMap[
+              shiny.profile_id
+            ] || "Unknown";
 
           if (!groups[owner]) {
             groups[owner] = [];
           }
 
           groups[owner].push({
-            id: String(shiny.id),
+            id: shiny.id,
             pokemon_id:
               Number(
                 shiny.pokemon_id
@@ -115,7 +138,8 @@ export default function Showcase() {
               ] || "Unknown",
             owner,
             screenshot_url:
-              shiny.screenshot_url || null,
+              shiny.screenshot_url ||
+              null,
           });
         }
       );

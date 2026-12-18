@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
-import { getShinyBoardCatches } from "../lib/shinyboard";
 import DexCard from "../components/DexCard";
 import PokemonInfoModal from "../components/PokemonInfoModal";
 
@@ -22,7 +21,6 @@ export default function ShinyDex() {
   const [pokemon, setPokemon] = useState<DexPokemon[]>([]);
 
   const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
 
@@ -89,8 +87,6 @@ async function loadBounties() {
 }
 
   async function loadDex() {
-    setLoading(true);
-    setLoadError(null);
     try {
       const {
         data: pokemonData,
@@ -100,21 +96,23 @@ async function loadBounties() {
         .select("*")
         .order("id");
 
-      if (pokemonError) throw new Error(`Supabase Pokémon catalog failed: ${pokemonError.message}`);
+      if (pokemonError) throw pokemonError;
 
-      if (!pokemonData || pokemonData.length === 0) {
-        throw new Error("Supabase returned 0 Pokémon from the 'pokemon' table. Check that the catalog table is populated and readable by this logged-in user (RLS policies).");
-      }
+      const {
+        data: catchData,
+        error: catchError,
+      } = await supabase
+        .from("shiny_catches")
+        .select("*");
 
-      const rawCatchData = await getShinyBoardCatches();
-      const catchData = Array.isArray(rawCatchData) ? rawCatchData : [];
+      if (catchError) throw catchError;
 
 const {
   data: profileData,
   error: profileError,
 } = await supabase
   .from("profiles")
-  .select("id, username, nickname, shinyboard_username");
+  .select("id, username, nickname");
 
 if (profileError) {
   throw profileError;
@@ -138,18 +136,33 @@ const screenshotMap: Record<
   string[]
 > = {};
 
-catchData.forEach((entry: any) => {
-  const linkedProfile = profileData?.find((profile: any) =>
-    String(profile.shinyboard_username || "").trim().toLowerCase() === String(entry.username || "").trim().toLowerCase()
-  );
-  if (!linkedProfile) return;
-  const pokemonId = Number(entry.pokemon_id);
-  const trainer = profileMap[linkedProfile.id];
-  if (!ownershipMap[pokemonId]) ownershipMap[pokemonId] = {};
-  ownershipMap[pokemonId][trainer] = (ownershipMap[pokemonId][trainer] || 0) + 1;
-  if (entry.screenshot_url) {
-    if (!screenshotMap[pokemonId]) screenshotMap[pokemonId] = [];
-    screenshotMap[pokemonId].push(entry.screenshot_url);
+catchData?.forEach((entry: any) => {
+  const pokemonId =
+    Number(entry.pokemon_id);
+
+  const trainer =
+    profileMap[entry.profile_id];
+
+  if (!trainer) return;
+
+  if (!ownershipMap[pokemonId]) {
+    ownershipMap[pokemonId] = {};
+  }
+
+  ownershipMap[pokemonId][trainer] =
+    (ownershipMap[pokemonId][trainer] || 0)
+    + 1;
+
+  if (
+    entry.screenshot_url
+  ) {
+    if (!screenshotMap[pokemonId]) {
+      screenshotMap[pokemonId] = [];
+    }
+
+    screenshotMap[pokemonId].push(
+      entry.screenshot_url
+    );
   }
 });
 
@@ -209,9 +222,7 @@ const dexData: DexPokemon[] =
 
 setPokemon(dexData);
     } catch (err) {
-      console.error("[Team Shiny Dex] Data load failed:", err);
-      setPokemon([]);
-      setLoadError(err instanceof Error ? err.message : "Unknown error loading the Shiny Dex.");
+      console.error(err);
     } finally {
       setLoading(false);
     }
@@ -391,12 +402,6 @@ const regionStats =
 
 <div className="dex-header">
   <h1>📖 Team Shiny Dex</h1>
-
-  {loadError && (
-    <p role="alert" className="dex-load-error">
-      {loadError}
-    </p>
-  )}
 
 {bounties.length > 0 && (
   <div

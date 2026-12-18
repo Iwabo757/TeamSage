@@ -36,7 +36,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let lastPage = 1;
 
     do {
-      const url = `https://shinyboard.net/api/v1/manage/teams/${teamTag}/shinies?page=${page}`;
+      const url = `https://shinyboard.net/api/v1/manage/teams/132/shinies?page=${page}`;
       const response = await fetch(url, {
         headers: {
           Authorization: `Bearer ${key}`,

@@ -22,6 +22,7 @@ export default function ShinyDex() {
   const [pokemon, setPokemon] = useState<DexPokemon[]>([]);
 
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
 
@@ -88,6 +89,8 @@ async function loadBounties() {
 }
 
   async function loadDex() {
+    setLoading(true);
+    setLoadError(null);
     try {
       const {
         data: pokemonData,
@@ -97,9 +100,14 @@ async function loadBounties() {
         .select("*")
         .order("id");
 
-      if (pokemonError) throw pokemonError;
+      if (pokemonError) throw new Error(`Supabase Pokémon catalog failed: ${pokemonError.message}`);
 
-      const catchData = await getShinyBoardCatches();
+      if (!pokemonData || pokemonData.length === 0) {
+        throw new Error("Supabase returned 0 Pokémon from the 'pokemon' table. Check that the catalog table is populated and readable by this logged-in user (RLS policies).");
+      }
+
+      const rawCatchData = await getShinyBoardCatches();
+      const catchData = Array.isArray(rawCatchData) ? rawCatchData : [];
 
 const {
   data: profileData,
@@ -132,7 +140,7 @@ const screenshotMap: Record<
 
 catchData.forEach((entry: any) => {
   const linkedProfile = profileData?.find((profile: any) =>
-    String(profile.shinyboard_username || "").trim().toLowerCase() === entry.username.trim().toLowerCase()
+    String(profile.shinyboard_username || "").trim().toLowerCase() === String(entry.username || "").trim().toLowerCase()
   );
   if (!linkedProfile) return;
   const pokemonId = Number(entry.pokemon_id);
@@ -201,7 +209,9 @@ const dexData: DexPokemon[] =
 
 setPokemon(dexData);
     } catch (err) {
-      console.error(err);
+      console.error("[Team Shiny Dex] Data load failed:", err);
+      setPokemon([]);
+      setLoadError(err instanceof Error ? err.message : "Unknown error loading the Shiny Dex.");
     } finally {
       setLoading(false);
     }

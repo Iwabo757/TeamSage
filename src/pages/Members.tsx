@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import { getShinyBoardCatches } from "../lib/shinyboard";
 
 type Member = {
   id: string;
@@ -43,14 +42,17 @@ export default function Members() {
       if (profileError)
         throw profileError;
 
-      const shinyBoardRows = await getShinyBoardCatches();
+      const { data: shinyCatches, error: shinyError } = await supabase
+        .from("shiny_catches")
+        .select("profile_id");
+
+      if (shinyError) throw shinyError;
+
       const shinyCounts: Record<string, number> = {};
-      (profiles || []).forEach((profile: any) => {
-        const linkedName = String(profile.shinyboard_username || "").trim().toLowerCase();
-        if (!linkedName) return;
-        shinyCounts[profile.id] = shinyBoardRows.filter(
-          (row) => row.username.trim().toLowerCase() === linkedName
-        ).length;
+      (shinyCatches || []).forEach((entry: any) => {
+        if (!entry.profile_id) return;
+        shinyCounts[entry.profile_id] =
+          (shinyCounts[entry.profile_id] || 0) + 1;
       });
 
       const membersWithCounts =

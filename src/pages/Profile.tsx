@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import { getShinyBoardCatches } from "../lib/shinyboard";
 import {
   getAchievements,
   getBountyCount,
@@ -23,7 +22,7 @@ function getGifName(name: string) {
 const ACHIEVEMENT_GROUPS = [
   { value: "shiny_count", label: "✨ Shiny Achievements" },
   { value: "event_wins", label: "🏆 Event Achievements" },
-  { value: "daily_streak", label: "🔥 Faté Daily Achievements" },
+  { value: "daily_streak", label: "🔥 SAGE Daily Achievements" },
   { value: "bounty_caught", label: "🎯 Bounty Achievements" },
   { value: "event_participation", label: "🎟️ Event Participation Achievements" },
 ];
@@ -73,19 +72,36 @@ export default function Profile() {
 
     setProfile(data);
 
-    const { data: pokemonCatalog } = await supabase.from("pokemon").select("id, name");
-    const pokemonMap = new Map((pokemonCatalog || []).map((p: any) => [Number(p.id), p.name]));
-    const boardRows = await getShinyBoardCatches();
-    const linkedUsername = String(data?.shinyboard_username || "").trim().toLowerCase();
-    const shinyRows = boardRows
-      .filter((row) => linkedUsername && row.username.trim().toLowerCase() === linkedUsername)
-      .map((row) => ({
-        pokemon_id: Number(row.pokemon_id),
-        method: "ShinyBoard",
-        date_found: row.date_found || null,
-        pokemon: { id: Number(row.pokemon_id), name: pokemonMap.get(Number(row.pokemon_id)) || row.pokemon },
-        screenshot_url: row.screenshot_url || null,
-      }));
+    const { data: shinyCatchRows, error: shinyCatchError } = await supabase
+      .from("shiny_catches")
+      .select("id, pokemon_id, method, date_found, screenshot_url")
+      .eq("profile_id", profileId)
+      .order("date_found", { ascending: false });
+
+    if (shinyCatchError) throw shinyCatchError;
+
+    const { data: pokemonCatalog, error: pokemonError } = await supabase
+      .from("pokemon")
+      .select("id, name");
+
+    if (pokemonError) throw pokemonError;
+
+    const pokemonMap = new Map(
+      (pokemonCatalog || []).map((p: any) => [Number(p.id), p.name])
+    );
+
+    const shinyRows = (shinyCatchRows || []).map((entry: any) => ({
+      id: entry.id,
+      pokemon_id: Number(entry.pokemon_id),
+      method: entry.method || "Unknown",
+      date_found: entry.date_found || null,
+      pokemon: {
+        id: Number(entry.pokemon_id),
+        name: pokemonMap.get(Number(entry.pokemon_id)) || "Unknown",
+      },
+      screenshot_url: entry.screenshot_url || null,
+    }));
+
     setShinies(shinyRows);
 
     const { data: tx } = await supabase
@@ -169,7 +185,7 @@ export default function Profile() {
 
       <div className="event-grid">
         <div className="card">
-          <h2>⭐ Faté Points</h2>
+          <h2>⭐ SAGE Points</h2>
           <strong style={{ fontSize: 28 }}>
             {points.toLocaleString()}
           </strong>
